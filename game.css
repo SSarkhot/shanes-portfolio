@@ -235,4 +235,9 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 /* Offset the original two-column skill composition within its side margins. */
 @media (min-width: 55.01rem) {
   .skill-scene { position: relative; left: 2vw; }
-}
+}/* Supplied aligned layers are rendered in one persistent WebGL environment. */
+.presentation.world-ready .mountain-fallback,
+.presentation.world-ready .sky,
+.presentation.world-ready .image-atmosphere { visibility: hidden; }
+.mountain-fallback { background-image: url('pass.webp'); mask: none; clip-path: none; }
+#world-canvas { z-index: -1; }

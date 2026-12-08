@@ -162,7 +162,7 @@ export function makeLandscape(scene, camera, repaint) {
   function update(seconds,pointer,reduced) {
     time.value=reduced?0:seconds;
     planes.forEach((plane,index) => {
-      const strength=[.015,.025,.06,.16][index];
+      const strength=[.16,.10,.06,0][index];
       plane.position.x=reduced?0:pointer.x*strength;
       plane.position.y=reduced?0:pointer.y*strength*.6;
     });

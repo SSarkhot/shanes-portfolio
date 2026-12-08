@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { makeAtlas } from './atlas.js';
-import { makeLandscape } from './landscape.js';
+import { makeLandscape } from './landscape.js?v=sky-motion1';
 
 const stage=document.querySelector('#presentation');
 const canvas=document.querySelector('#world-canvas');

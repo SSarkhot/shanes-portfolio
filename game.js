@@ -2,6 +2,7 @@ const settings = document.querySelector('#game-settings');
 const ambientToggle = document.querySelector('#ambient-toggle');
 const volume = document.querySelector('#ambient-volume');
 const graphics = document.querySelector('#graphics-toggle');
+const muteToggle = document.querySelector('#mute-toggle');
 const audioStatus = document.querySelector('#audio-status');
 let ambience;
 let chime;
@@ -33,12 +34,25 @@ function startMusic() {
   }
   ambience.play();
 }
+function syncMuteButton() {
+  const muted = !ambientToggle.checked;
+  const label = muted ? 'Unmute sound' : 'Mute sound';
+  muteToggle.setAttribute('aria-pressed', String(muted));
+  muteToggle.setAttribute('aria-label', label);
+  muteToggle.title = label;
+}
+muteToggle.addEventListener('click', () => {
+  ambientToggle.checked = !ambientToggle.checked;
+  ambientToggle.dispatchEvent(new Event('change'));
+});
 ambientToggle.checked = true;
+syncMuteButton();
 if (document.readyState === 'complete') startMusic();
 else window.addEventListener('load', startMusic, { once: true });
 document.addEventListener('pointerdown', startMusic);
 document.addEventListener('keydown', startMusic);
 ambientToggle.addEventListener('change', () => {
+  syncMuteButton();
   if (ambientToggle.checked) startMusic();
   else {
     ambience?.pause();

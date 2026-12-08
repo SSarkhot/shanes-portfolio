@@ -241,3 +241,13 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 .presentation.world-ready .image-atmosphere { visibility: hidden; }
 .mountain-fallback { background-image: url('pass.webp'); mask: none; clip-path: none; }
 #world-canvas { z-index: -1; }
+#stack-title:focus, #stack-title:focus-visible { outline: none; }
+.mute-toggle {
+  position: fixed; top: max(.75rem, env(safe-area-inset-top)); left: max(.75rem, env(safe-area-inset-left));
+  z-index: 20; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  padding: .5rem; color: var(--accent); background: #08101bbc;
+  border: 1px solid #c9c6b850; border-radius: 50%; cursor: pointer;
+}
+.mute-toggle:hover { background: #263042; }
+.speaker-muted, .mute-toggle[aria-pressed="true"] .speaker-waves { display: none; }
+.mute-toggle[aria-pressed="true"] .speaker-muted { display: block; }

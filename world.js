@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { makeAtlas } from './atlas.js';
-import { makeLandscape } from './landscape.js?v=sky-motion1';
+import { makeLandscape } from './landscape.js?v=webp1';
 
 const stage=document.querySelector('#presentation');
 const canvas=document.querySelector('#world-canvas');
@@ -16,6 +16,7 @@ let ready=false,frame=0,elapsed=0,last=0;
 
 function paint(now) {
   if(!ready || !enabled || stage.hidden || document.hidden || landscape.failed) return;
+  stage.classList.toggle('world-ready',landscape.loaded);
   const delta=last?Math.min((now-last)*.001,.05):0;
   last=now;
   if(!motion.matches) elapsed+=delta;
@@ -68,7 +69,7 @@ try {
   landscape=makeLandscape(scene,camera,()=>paint(performance.now()));
   atlas=makeAtlas(renderer,stage,canvas,motion,()=>paint(performance.now()));
   ready=true;
-  stage.classList.toggle('world-ready',enabled);
+  stage.classList.toggle('world-ready',enabled&&landscape.loaded);
   new ResizeObserver(resize).observe(canvas);
   new MutationObserver(()=>{resize();wake();}).observe(stage,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',wake);
@@ -96,7 +97,7 @@ try {
   });
   canvas.addEventListener('webglcontextrestored',()=>{
     ready=true;
-    stage.classList.toggle('world-ready',enabled&&!landscape.failed);
+    stage.classList.toggle('world-ready',enabled&&landscape.loaded&&!landscape.failed);
     resize();wake();
   });
   resize();wake();
@@ -110,7 +111,7 @@ window.portfolioWorld={
   get atlas(){return atlas;},
   setEnabled(value) {
     enabled=value;
-    stage.classList.toggle('world-ready',value&&ready&&!landscape.failed);
+    stage.classList.toggle('world-ready',value&&ready&&landscape.loaded&&!landscape.failed);
     if(value) {travel(stage.hasAttribute('data-pitch'),0);resize();wake();}
   },
   travel,

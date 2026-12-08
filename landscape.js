@@ -24,8 +24,9 @@ export function makeLandscape(scene, camera, repaint) {
   const tint = {value:new THREE.Color('#547da1')};
   const planes = [];
   let failed = false;
-  const textures = ['sky.webp','moon.png','aurora.png','mountains.png'].map(file => {
-    const texture = loader.load('landscape/'+file, repaint, undefined, () => {
+  let loaded = 0;
+  const textures = ['sky.webp','moon.webp','aurora.webp','mountains.webp'].map(file => {
+    const texture = loader.load('landscape/'+file, () => { loaded += 1; repaint(); }, undefined, () => {
       failed = true;
       document.querySelector('#presentation').classList.remove('world-ready');
     });
@@ -169,5 +170,5 @@ export function makeLandscape(scene, camera, repaint) {
     halo.position.x=planes[1].position.x;
     halo.position.y=planes[1].position.y;
   }
-  return {resize,update,tint,get failed(){return failed;}};
+  return {resize,update,tint,get failed(){return failed;},get loaded(){return loaded === 4;}};
 }

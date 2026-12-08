@@ -34,7 +34,8 @@ function startMusic() {
   ambience.play();
 }
 ambientToggle.checked = true;
-startMusic();
+if (document.readyState === 'complete') startMusic();
+else window.addEventListener('load', startMusic, { once: true });
 document.addEventListener('pointerdown', startMusic);
 document.addEventListener('keydown', startMusic);
 ambientToggle.addEventListener('change', () => {

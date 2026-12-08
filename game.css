@@ -193,3 +193,5 @@
 @keyframes cloud-drift { to { transform: translate(12%,5%); } }
 body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .image-atmosphere * { animation: none; } }
+/* Keep constellation artwork above the opaque sky image after its fade settles. */
+#world-canvas { z-index: -1; }

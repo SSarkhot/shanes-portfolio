@@ -72,6 +72,35 @@
 .compass a:nth-child(4) { grid-area: 3 / 2; }
 .scene-actions, .journal-nav { display: flex; gap: .6rem 1.2rem; align-items: center; flex-wrap: wrap; }
 .skill-heading h2 { width: fit-content; max-width: 100%; margin-inline: auto; }
+.skill-instructions { text-align: center; margin: .95rem 0 0; text-shadow: 0 2px 8px #000; }
+.constellation-panel { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+.constellation-panel .star-map { flex: 1; height: auto; min-height: clamp(15rem, 49vh, 32rem); }
+.constellation-panel .skill-heading { order: 1; padding-top: 0; padding-bottom: .5rem; }
+.constellation-panel .skill-heading h2 {
+  font: 650 clamp(1.8rem, 5vw, 3.7rem)/1 system-ui, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  margin-bottom: .65rem;
+}
+.experience-bar {
+  width: min(80%, 18rem);
+  height: .85rem;
+  margin-inline: auto;
+  padding: .17rem .48rem;
+  background: #aabfc9;
+  clip-path: polygon(0 50%, 6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%);
+  filter: drop-shadow(0 0 .5rem #7ef0dc);
+}
+.experience-bar span {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, #376c91, #89eadc 62%, #e7fff3);
+  clip-path: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+}
+.experience-label { color: #dcf9ef; margin-top: .35rem; text-transform: uppercase; font-size: .8rem; letter-spacing: .13em; }
+@media (max-width: 55rem) {
+  .constellation-panel .star-map { min-height: clamp(15rem, 38vh, 25rem); }
+  .star-preview { margin-top: .6rem; }
+}
 .star-preview a { display: block; width: fit-content; }
 .star-preview a + a { margin-top: .35rem; }
 #preview-project-links { margin: 0 0 .8rem; padding-inline-start: 1.15rem; }

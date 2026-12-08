@@ -162,6 +162,8 @@ const selector = document.querySelector('#skill-select');
 const map = document.querySelector('#star-map');
 const canvas = map.querySelector('canvas');
 const nodes = document.querySelector('#star-nodes');
+let pinnedPreview = false;
+map.addEventListener('pointerleave', () => { pinnedPreview = false; });
 const project = document.querySelector('#preview-project');
 const title = document.querySelector('#preview-title');
 const projectList = document.querySelector('#preview-project-links');
@@ -235,6 +237,7 @@ function showStar(button, [, , projectName, exampleTitle, description, relatedPr
 function selectTree(index) {
   if (current === index) return;
   current = index;
+  pinnedPreview = false;
   map.toggleAttribute('data-frontend', index === 0);
   window.portfolioWorld?.constellation(index);
   const tree = trees[index];
@@ -271,9 +274,14 @@ function selectTree(index) {
     accessibleDetail.textContent = description;
     button.setAttribute('aria-describedby', accessibleDetail.id);
     const preview = () => showStar(button, example);
-    button.addEventListener('pointerenter', preview);
+    button.addEventListener('pointerenter', () => {
+      if (!pinnedPreview) preview();
+    });
     button.addEventListener('focus', preview);
-    button.addEventListener('click', preview);
+    button.addEventListener('click', () => {
+      pinnedPreview = true;
+      preview();
+    });
     nodes.append(button, accessibleDetail);
   });
   showStar(nodes.firstElementChild, stars[0]);

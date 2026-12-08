@@ -22,7 +22,9 @@ const skyColor = new THREE.Color(skyPalette[0]);
 const skyUniform = {
   time: { value: 0 }, cloudColor: { value: skyColor },
   panorama: { value: null }, panoramaReady: { value: 0 }, elevation: { value: 0 },
+  nebula: { value: null }, nebulaReady: { value: 0 }, region: { value: .2 },
 };
+const skyRegions = [.19, .72, .32, .27, .48, .88, .57];
 const limit = navigator.hardwareConcurrency > 4 ? 1300 : 630;
 
 function height(x, z) {
@@ -82,6 +84,11 @@ function makeSky() {
     skyUniform.panoramaReady.value = 1;
     paint(performance.now());
   });
+  new THREE.TextureLoader().load('sky.webp', texture => {
+    skyUniform.nebula.value = texture;
+    skyUniform.nebulaReady.value = 1;
+    paint(performance.now());
+  });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(290, 36, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -99,6 +106,9 @@ function makeSky() {
       uniform sampler2D panorama;
       uniform float panoramaReady;
       uniform float elevation;
+      uniform sampler2D nebula;
+      uniform float nebulaReady;
+      uniform float region;
       float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
       float noise(vec3 p) {
         vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -113,6 +123,9 @@ function makeSky() {
         float horizon=exp(-6.*abs(v.y+.015));
         vec3 color=vec3(.012,.021,.048)+horizon*vec3(.043,.072,.118);
         color+=cloudColor*veil*(.82+.18*sin(v.x*16.+drift*9.));
+        vec2 cloudUV=vec2(region+v.x*.24+sin(time*.065)*.025,.51+v.z*.47);
+        vec3 cloudArt=texture2D(nebula,clamp(cloudUV,0.,1.)).rgb;
+        color+=cloudArt*.55*nebulaReady*smoothstep(.30,1.04,elevation);
         vec2 uv=.5+vec2(v.x,(v.y-.055)*1.70)/max(.15,-v.z)*.43;
         vec2 frame=smoothstep(vec2(0.),vec2(.115),uv)*smoothstep(vec2(0.),vec2(.115),1.-uv);
         float scenic=frame.x*frame.y*step(0.,-v.z)*panoramaReady*(1.-smoothstep(.20, .91, elevation));
@@ -216,7 +229,11 @@ window.portfolioWorld = {
   setEnabled(value) {
     enabled = value;
     stage.classList.toggle('world-ready', enabled && rendererReady);
-    if (value) { resize(); wake(); }
+    if (value) {
+      if (window.gsap) this.travel(stage.hasAttribute('data-pitch'), 0);
+      resize();
+      wake();
+    }
   },
   travel(isSky, duration, onComplete) {
     window.gsap.killTweensOf(cameraState);
@@ -233,6 +250,7 @@ window.portfolioWorld = {
       onUpdate: () => paint(performance.now()),
     });
     else skyColor.copy(color);
+    skyUniform.region.value = skyRegions[index] || skyRegions[0];
     zoomTilt = motion.matches ? 0 : (index - 3) * .035;
   },
 };

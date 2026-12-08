@@ -71,6 +71,9 @@
 .compass a:nth-child(3) { grid-area: 2 / 3; }
 .compass a:nth-child(4) { grid-area: 3 / 2; }
 .scene-actions, .journal-nav { display: flex; gap: .6rem 1.2rem; align-items: center; flex-wrap: wrap; }
+.skill-heading h2 { width: fit-content; max-width: 100%; margin-inline: auto; }
+.star-preview a { display: block; width: fit-content; }
+.star-preview a + a { margin-top: .35rem; }
 .journal-nav { padding-bottom: 2rem; }
 .journal-nav a, .project-inventory a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .journey { list-style: none; padding: 0 0 0 1.2rem; border-left: 1px solid var(--line); }

@@ -178,7 +178,8 @@ function paint(time) {
   camera.rotation.order = 'YXZ';
   camera.rotation.set(cameraState.pitch, cameraState.yaw + zoomTilt, 0);
   flakes.position.set(motion.matches ? 0 : Math.sin(time * .0003) * 3, motion.matches ? 0 : -time % 22000 * .0002, 0);
-  renderer.render(scene, camera);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
   atlas?.render(time);
 }
 
@@ -195,7 +196,7 @@ function wake() {
 }
 
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
+  renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   scene.fog = new THREE.FogExp2('#243e59', .014);
   scene.add(new THREE.HemisphereLight('#b9d9ff', '#242736', 1.37));
@@ -203,9 +204,8 @@ try {
   moon.position.set(-16, 22, -13);
   scene.add(moon);
   atlas = makeAtlas(renderer, stage, canvas, motion, () => paint(performance.now()));
-  makeTerrain();
-  makeSky();
-  flakes = makeDrift();
+
+  flakes = new THREE.Group();
   rendererReady = true;
   stage.classList.toggle('world-ready', enabled);
   new ResizeObserver(resize).observe(canvas);

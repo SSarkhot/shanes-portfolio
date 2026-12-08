@@ -8,20 +8,22 @@
   <title>Shane Sarkhot | Web Developer</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="constellations.css?v=world1">
-  <link rel="stylesheet" href="game.css?v=atlas1">
+  <link rel="stylesheet" href="game.css?v=atmosphere2">
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/howler.min.js" defer></script>
-  <script src="game.js?v=secunda1" defer></script>
-  <script type="module" src="world.js?v=atlas1"></script>
+  <script src="game.js?v=atmosphere2" defer></script>
+  <script type="module" src="world.js?v=atmosphere2"></script>
+  <script src="atmosphere.js" defer></script>
   <script src="portfolio.js" defer></script>
   <script src="atlas-layout.js" defer></script>
-  <script src="constellations.js?v=atlas1" defer></script>
+  <script src="constellations.js?v=atmosphere2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <div id="presentation" class="presentation">
       <div class="mountain-fallback" aria-hidden="true"></div>
+      <div class="image-atmosphere" aria-hidden="true"><div class="aurora"></div><div class="cloud-veil"></div><canvas id="weather-canvas"></canvas></div>
       <canvas id="world-canvas" aria-hidden="true"></canvas>
       <div class="world-shade" aria-hidden="true"></div>
       <div class="sky" aria-hidden="true"><div class="sky-layer"></div><div class="sky-layer"></div></div>
@@ -175,7 +177,7 @@
       <label><input id="ambient-toggle" type="checkbox"> Ambient sound</label>
       <label for="ambient-volume">Volume</label>
       <input id="ambient-volume" type="range" min="0" max="100" value="35">
-      <label><input id="graphics-toggle" type="checkbox" checked> 3D graphics</label>
+      <label><input id="graphics-toggle" type="checkbox" checked> Animated atmosphere</label>
       <p id="audio-status" role="status"></p>
       <button class="secondary">Return</button>
     </form>

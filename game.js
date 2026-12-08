@@ -20,28 +20,30 @@ graphics.addEventListener('change', () => {
   document.body.toggleAttribute('data-static-world', !graphics.checked);
   window.portfolioWorld?.setEnabled(graphics.checked);
 });
+function startMusic() {
+  if (!ambientToggle.checked || !window.Howl || ambience?.playing()) return;
+  if (!ambience) {
+    ambience = new Howl({
+      src: ['Secunda.mp3'], loop: true, volume: getVolume(),
+      onplay: () => { audioStatus.textContent = 'Sound on'; },
+      onplayerror: () => { audioStatus.textContent = 'Sound starts when you interact with the scene.'; },
+      onloaderror: () => { audioStatus.textContent = 'Audio could not load. Turn it on to retry.'; }
+    });
+    chime = new Howl({ src: ['selection.wav?v=skills3'], volume: getVolume() * .45 });
+  }
+  ambience.play();
+}
+ambientToggle.checked = true;
+startMusic();
+document.addEventListener('pointerdown', startMusic);
+document.addEventListener('keydown', startMusic);
 ambientToggle.addEventListener('change', () => {
-  if (!ambientToggle.checked) {
+  if (ambientToggle.checked) startMusic();
+  else {
     ambience?.pause();
     chime?.stop();
     audioStatus.textContent = 'Sound off';
-    return;
   }
-  if (!window.Howl) {
-    ambientToggle.checked = false;
-    audioStatus.textContent = 'Audio is unavailable.';
-    return;
-  }
-  if (!ambience) {
-    const fail = () => {
-      ambientToggle.checked = false;
-      audioStatus.textContent = 'Audio could not play. Turn it on to retry.';
-    };
-    ambience = new Howl({ src: ['Secunda.mp3'], loop: true, volume: getVolume(), onloaderror: fail, onplayerror: fail });
-    chime = new Howl({ src: ['selection.wav?v=skills3'], format: ['wav'], volume: getVolume() * .45 });
-  }
-  ambience.play();
-  audioStatus.textContent = 'Sound on';
 });
 volume.addEventListener('input', () => {
   ambience?.volume(getVolume());

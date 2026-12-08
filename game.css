@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("vendor/barlow-condensed.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+:root { --display-font: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; }
 .presentation { background: #080d18; overflow-anchor: none; }
 #world-canvas, .mountain-fallback, .world-shade {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
@@ -33,7 +41,7 @@
 .presentation[data-travelling] .continue { animation: none; }
 .presentation[data-travelling][data-pitch] .skill-scene { animation: arrival 1s ease both; }
 @keyframes arrival { from { opacity: 0; transform: translateY(-1.8rem) scale(.97); } to { opacity: 1; transform: none; } }
-.landing h1 { font-size: clamp(3rem, 7.6vw, 7.8rem); text-shadow: 0 3px 25px #070c18; }
+.landing h1 { font-family: var(--display-font); font-weight: 600; font-size: clamp(3rem, 7.6vw, 7.8rem); letter-spacing: .035em; text-transform: uppercase; text-shadow: 0 3px 25px #070c18; }
 .landing > div { transition: opacity .6s ease, transform .7s ease; }
 .landing p { letter-spacing: .14em; text-shadow: 0 2px 8px #000; }
 .compass {
@@ -77,7 +85,7 @@
 .constellation-panel .star-map { flex: 1; height: auto; min-height: clamp(15rem, 49vh, 32rem); }
 .constellation-panel .skill-heading { order: 1; padding-top: 0; padding-bottom: .5rem; }
 .constellation-panel .skill-heading h2 {
-  font: 650 clamp(1.8rem, 5vw, 3.7rem)/1 system-ui, sans-serif;
+  font: 600 clamp(2.25rem, 6vw, 4.35rem)/1 var(--display-font);
   letter-spacing: .055em;
   text-transform: uppercase;
   margin-bottom: .65rem;
@@ -102,6 +110,7 @@
   .star-preview { margin-top: .6rem; }
 }
 .star-preview a { display: block; width: fit-content; }
+.star-preview h3, .written-cv h2, .game-settings h2 { font-family: var(--display-font); font-weight: 600; letter-spacing: .025em; }
 .star-preview a + a { margin-top: .35rem; }
 #preview-project-links { margin: 0 0 .8rem; padding-inline-start: 1.15rem; }
 #preview-project-links li + li { margin-top: .28rem; }

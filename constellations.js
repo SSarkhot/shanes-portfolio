@@ -148,6 +148,36 @@ function skillStars(index) {
 }
 
 const frontendLinks = [[0,5],[5,6],[6,7],[7,8],[8,0],[5,4],[4,3],[3,2],[2,1],[1,5],[3,9],[9,10],[10,11],[11,4],[8,11]];
+const emblems = [
+  null,
+  ['#caa9ff', [[[24,35],[47,23],[78,37],[67,46],[66,58],[77,70],[23,70],[38,56],[38,46],[24,35]], [[39,48],[65,48]], [[31,77],[69,77]]]],
+  ['#72f0df', [[[17,51],[32,32],[50,26],[68,32],[83,51],[67,70],[50,76],[33,70],[17,51]], [[50,35],[61,51],[50,67],[39,51],[50,35]], [[12,51],[18,51]], [[82,51],[88,51]]]],
+  ['#9be2be', [[[27,35],[50,24],[73,35],[73,67],[50,78],[27,67],[27,35],[50,46],[73,35]], [[27,51],[50,62],[73,51]], [[50,46],[50,78]]]],
+  ['#93c8ff', [[[21,28],[36,24],[50,34],[64,24],[79,28],[79,69],[64,64],[50,76],[36,64],[21,69],[21,28]], [[50,34],[50,76]], [[28,39],[36,36],[43,41]], [[57,41],[64,36],[72,39]]]],
+  ['#ffb7a0', [[[30,75],[42,69],[45,38],[55,38],[58,69],[70,75],[30,75]], [[34,39],[41,33],[50,27],[59,33],[66,39]], [[24,37],[29,32]], [[71,32],[77,37]], [[50,17],[50,23]]]],
+  ['#f6d598', [[[21,67],[21,36],[30,27],[69,27],[79,37],[79,67],[70,76],[30,76],[21,67]], [[31,62],[43,55],[53,59],[68,39]], [[31,49],[31,66],[69,66]]]],
+];
+
+function drawEmblem(context, index, width, height) {
+  if (!emblems[index]) return;
+  const [color, strokes] = emblems[index];
+  context.save();
+  context.strokeStyle = color;
+  context.shadowColor = color;
+  context.shadowBlur = 12;
+  context.globalAlpha = .42;
+  context.lineWidth = 1.5;
+  context.lineJoin = 'round';
+  context.beginPath();
+  for (const stroke of strokes) {
+    stroke.forEach(([x, y], point) => {
+      if (point === 0) context.moveTo(x * width / 100, y * height / 100);
+      else context.lineTo(x * width / 100, y * height / 100);
+    });
+  }
+  context.stroke();
+  context.restore();
+}
 
 const projectRoutes = {
   'Weather Plugin': '#weather', 'DUT': '#dut', 'Pal.community': '#pal',
@@ -199,6 +229,7 @@ function drawMap() {
     context.fillStyle = index % 9 === 0 ? '#f8dfadab' : '#fff9e55c';
     context.fillRect(x, y, index % 9 === 0 ? 1.8 : 1, index % 9 === 0 ? 1.8 : 1);
   }
+  drawEmblem(context, current, width, height);
   const stars = skillStars(current);
   const paths = current === 0 ? frontendLinks : [...links[current], [0,5], [3,6], [2,7]];
   context.beginPath();
@@ -208,10 +239,10 @@ function drawMap() {
     context.moveTo(x / 100 * width, y / 100 * height);
     context.lineTo(endX / 100 * width, endY / 100 * height);
   });
-  context.strokeStyle = '#e4f2ffca';
-  context.lineWidth = 1.35;
-  context.shadowColor = '#d1dcff';
-  context.shadowBlur = 8;
+  context.strokeStyle = '#daf8ffdf';
+  context.lineWidth = 1.65;
+  context.shadowColor = '#9ee8ff';
+  context.shadowBlur = 11;
   context.stroke();
 }
 

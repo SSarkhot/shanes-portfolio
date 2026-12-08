@@ -4,39 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Shane Sarkhot’s experience in WordPress development, responsive interfaces and web operations.">
-  <meta name="theme-color" content="#111716">
+  <meta name="theme-color" content="#080e1b">
   <title>Shane Sarkhot | Web Developer</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="constellations.css">
   <script src="portfolio.js" defer></script>
+  <script src="constellations.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
     <a class="brand" href="#main" aria-label="Shane Sarkhot, home">SS<span>.</span></a>
-    <nav aria-label="Portfolio"><a href="#stack">Expertise</a><a href="#career">Experience</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Portfolio"><a href="#stack">Skill trees</a><a href="#career">Experience</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
   </header>
   <main id="main" class="wrap">
-    <section class="hero">
+    <section class="hero" id="intro" aria-labelledby="intro-title">
       <div class="intro">
         <p class="eyebrow">Web developer · Durban, South Africa</p>
-        <h1>Shane<br>Sarkhot<span>.</span></h1>
+        <h1 id="intro-title">Shane Sarkhot<span>.</span></h1>
         <p class="lead">I build responsive websites, extend WordPress with custom functionality, and keep production sites running.</p>
-        <div class="actions"><a class="primary" href="#career">View experience</a><a class="secondary" href="#contact">Get in touch</a></div>
+        <a class="primary" href="#stack" data-enter-skills>Explore skill trees</a>
+        <p class="entry-hint">Scroll or press <kbd>↑</kbd> to enter</p>
       </div>
-      <section class="stack" id="stack" aria-labelledby="stack-title">
-        <div class="stack-top"><h2 id="stack-title">Explore my stack</h2><span aria-hidden="true">[ / ]</span></div>
-        <div class="layers">
-          <details name="stack-layer" open><summary><span class="symbol" aria-hidden="true">&lt;/&gt;</span><span>Interface</span></summary>
-            <div class="layer-body"><p>Responsive frontends and UX improvements focused on usability across devices.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-          </details>
-          <details name="stack-layer"><summary><span class="symbol" aria-hidden="true">{ }</span><span>Application</span></summary>
-            <div class="layer-body"><p>Custom WordPress functionality, legacy PHP improvements and database maintenance.</p><ul class="tags"><li>WordPress</li><li>PHP</li><li>SQL</li></ul></div>
-          </details>
-          <details name="stack-layer"><summary><span class="symbol" aria-hidden="true">▤</span><span>Operations</span></summary>
-            <div class="layer-body"><p>CMS hardening, automated backups, server monitoring and troubleshooting with Apache logs.</p><ul class="tags"><li>Apache</li><li>Backups</li><li>CMS security</li></ul></div>
-          </details>
+    </section>
+    <section class="skill-section" id="stack" aria-labelledby="stack-title">
+      <header class="skill-heading">
+        <p class="eyebrow">Technical expertise</p>
+        <h2 id="stack-title" tabindex="-1">Skill constellations</h2>
+        <p>Choose a skill, then hover, focus or tap a star to see an example.</p>
+      </header>
+      <noscript><p>HTML, CSS, JavaScript, PHP, SQL, WordPress, web operations and analytics. See the experience section and LinkedIn for examples.</p></noscript>
+      <div id="skill-explorer" hidden>
+        <div id="skill-select" class="skill-select" role="group" aria-label="Skill trees"></div>
+        <div class="skill-layout">
+          <div id="star-map" class="star-map" role="group" aria-label="Skill examples">
+            <canvas aria-hidden="true"></canvas>
+            <div id="star-nodes"></div>
+          </div>
+          <article class="star-preview" aria-labelledby="preview-title">
+            <p id="preview-project" class="eyebrow"></p>
+            <h3 id="preview-title"></h3>
+            <p id="preview-detail"></p>
+            <a href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">Project history on LinkedIn</a>
+          </article>
         </div>
-      </section>
+      </div>
     </section>
     <section id="career" class="career split" aria-labelledby="career-title">
       <div><p class="eyebrow">Career timeline</p><h2 id="career-title">Experience</h2><p>Development, coaching and volunteer work.</p></div>
@@ -85,7 +97,7 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <p class="eyebrow">Durban · Open to relocation</p>
       <h2 id="contact-title">Let’s talk.</h2>
-      <div class="actions"><a id="email" class="primary" href="mailto:smsarkhot23@gmail.com">Email Shane</a><button type="button" id="copy" class="secondary" hidden>Copy email</button></div>
+      <div class="actions"><a id="email" class="primary" href="mailto:smsarkhot23@gmail.com">Email Shane</a><a class="secondary" href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">LinkedIn</a><button type="button" id="copy" class="secondary" hidden>Copy email</button></div>
       <p id="status" role="status"></p>
     </section>
   </main>

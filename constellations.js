@@ -118,6 +118,8 @@ const title = document.querySelector('#preview-title');
 const detail = document.querySelector('#preview-detail');
 const heading = document.querySelector('#stack-title');
 const chapter = document.querySelector('#chapter');
+const writtenCV = document.querySelector('#written-cv');
+const cvFooter = document.querySelector('#cv-footer');
 const previous = document.querySelector('#prev-tree');
 const next = document.querySelector('#next-tree');
 const layers = [...document.querySelectorAll('.sky-layer')];
@@ -213,24 +215,32 @@ function selectTree(index) {
   drawMap();
 }
 
+function setCVVisible(show) {
+  writtenCV.hidden = cvFooter.hidden = !show;
+  stage.hidden = show;
+}
+
 function openSky() {
-  if (!section.hidden) return;
-  intro.hidden = true;
-  section.hidden = false;
-  section.setAttribute('data-entering', '');
-  stage.dataset.view = 'sky';
-  stage.setAttribute('data-arrival', '');
-  selectTree(0);
+  setCVVisible(false);
+  if (section.hidden) {
+    intro.hidden = true;
+    section.hidden = false;
+    section.setAttribute('data-entering', '');
+    stage.dataset.view = 'sky';
+    stage.setAttribute('data-arrival', '');
+    selectTree(0);
+  }
   history.replaceState(null, '', '#stack');
   heading.focus({ preventScroll: true });
   stage.scrollIntoView({ behavior: 'instant' });
 }
 
-function openCV() {
-  const career = document.querySelector('#career');
-  history.replaceState(null, '', '#career');
+function openCV(anchor = '#career') {
+  setCVVisible(true);
+  const career = document.querySelector(anchor);
+  history.replaceState(null, '', anchor);
   career.focus({ preventScroll: true });
-  career.scrollIntoView();
+  career.scrollIntoView({ behavior: 'instant' });
 }
 
 trees.forEach((tree, index) => {
@@ -287,6 +297,14 @@ document.querySelector('[data-enter-skills]').addEventListener('click', event =>
   event.preventDefault();
   openSky();
 });
+document.querySelector('[data-open-cv]').addEventListener('click', event => {
+  event.preventDefault();
+  openCV();
+});
+document.querySelector('[data-back-to-sky]').addEventListener('click', event => {
+  event.preventDefault();
+  openSky();
+});
 document.querySelector('[data-return]').addEventListener('click', event => {
   event.preventDefault();
   section.hidden = true;
@@ -299,4 +317,6 @@ document.querySelector('[data-return]').addEventListener('click', event => {
   document.querySelector('[data-enter-skills]').focus({ preventScroll: true });
   intro.scrollIntoView({ behavior: 'instant' });
 });
-if (location.hash === '#stack') openSky();
+if (['#career', '#demo', '#contact'].includes(location.hash)) openCV(location.hash);
+else if (location.hash === '#stack') openSky();
+else setCVVisible(false);

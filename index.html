@@ -30,7 +30,7 @@
       <section id="stack" class="skill-scene" aria-labelledby="stack-title" hidden>
         <header class="scene-bar">
           <a href="#intro" data-return>Return to the beginning</a>
-          <a href="#career">Read the CV</a>
+          <a href="#career" data-open-cv>Read the CV</a>
         </header>
         <header class="skill-heading">
           <p id="chapter" class="eyebrow"></p>
@@ -56,7 +56,8 @@
         </footer>
       </section>
     </div>
-    <div class="wrap written-cv">
+    <div class="wrap written-cv" id="written-cv">
+      <a href="#stack" data-back-to-sky>Return to the constellations</a>
     <section id="career" class="career split" aria-labelledby="career-title" tabindex="-1">
       <div><p class="eyebrow">Career timeline</p><h2 id="career-title">Experience</h2><p>Development, coaching and volunteer work.</p></div>
       <div class="timeline">
@@ -109,6 +110,6 @@
     </section>
     </div>
   </main>
-  <footer class="wrap"><span>Shane Sarkhot</span><a href="#main">Back to top</a></footer>
+  <footer class="wrap" id="cv-footer"><span>Shane Sarkhot</span><a href="#career">Back to CV</a></footer>
 </body>
 </html>

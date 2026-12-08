@@ -159,6 +159,7 @@ body { background: var(--bg); }
 .skill-select { display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem; }
 .skill-select button { font-size: .875rem; }
 .written-cv { padding-top: 3rem; }
+[data-back-to-sky] { display: inline-block; color: var(--accent); text-decoration: underline; margin-bottom: 1.7rem; }
 @media (max-width: 55rem) {
   .skill-layout { grid-template-columns: 1fr; }
   .star-map { min-height: clamp(15rem, 32vh, 25rem); }

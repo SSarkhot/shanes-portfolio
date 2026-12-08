@@ -195,3 +195,39 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .image-atmosphere * { animation: none; } }
 /* Keep constellation artwork above the opaque sky image after its fade settles. */
 #world-canvas { z-index: -1; }
+.character-menu {
+  width: min(90vw, 27rem); height: min(76vw, 23rem);
+  display: block; background: url('character-menu.svg') center / contain no-repeat;
+  margin: .8rem auto .3rem;
+}
+.character-menu::before { content: none; }
+.character-menu a {
+  position: absolute; padding: .4rem .5rem; min-height: 2.75rem;
+  background: transparent; border-color: transparent; text-transform: uppercase;
+  font: 600 1rem var(--display-font); letter-spacing: .14em; transform: translate(-50%,-50%);
+}
+.character-menu a:nth-child(1) { left: 50%; top: 12.4%; }
+.character-menu a:nth-child(2) { left: 10.9%; top: 51.4%; }
+.character-menu a:nth-child(3) { left: 88.5%; top: 51.4%; }
+.character-menu a:nth-child(4) { left: 50%; top: 91.4%; }
+.experience-bar span { width: 50%; }
+.scene-controls { justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+.return-control { color: var(--accent); padding: .6rem .8rem; border: 1px solid var(--line); }
+.skill-instructions { font-size: .85rem; opacity: .75; }
+.presentation { background: radial-gradient(ellipse at 50% 0,#152e45,#071322 60%,#040916); }
+.mountain-fallback {
+  clip-path: polygon(0 24%,3% 28%,6% 25%,10% 38%,15% 46%,22% 57%,31% 65%,39% 62%,46% 66%,52% 64%,58% 56%,63% 60%,69% 55%,74% 60%,81% 61%,87% 51%,92% 49%,96% 38%,100% 37%,100% 100%,0 100%);
+  z-index: -3;
+}
+.image-atmosphere { z-index: -2; }
+.aurora { inset: -15% -25% 45%; opacity: .75; }
+@media (max-width: 550px) {
+  .landing { padding-top: 3rem; padding-bottom: 5rem; }
+  .scene-controls { gap: .4rem; }
+  .skill-select { order: -1; flex-basis: 100%; }
+}
+.mountain-fallback { clip-path: none; mask: url('mountain-mask.svg') 0 0 / 100% 100% no-repeat; }
+.aurora {
+  background: repeating-linear-gradient(108deg,transparent 0 8%,#59d4b14a 10%,#a6ffe39c 12%,#7185d866 14%,transparent 18% 28%);
+  filter: blur(10px);
+}

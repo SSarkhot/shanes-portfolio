@@ -1,62 +1,666 @@
 const trees = [
   {
-    name: 'Frontend',
-    stars: [
-      [20, 69, 'Weather Plugin', 'JavaScript · AJAX refresh', 'Refreshed weather readings in place without reloading the page.'],
-      [52, 29, 'African Conservation Development Group', 'HTML and CSS · Page styling', 'Updated page layouts and styles during the site overhaul, including layouts for the French-language pages.'],
-      [80, 58, 'This portfolio', 'Container queries', 'Built the layout demo below so its cards switch from three columns to one based on the width of their container.'],
-    ],
+    "name": "Frontend",
+    "stars": [
+      [
+        0,
+        0,
+        "Frontend skill",
+        "CSS styling",
+        "I style interfaces with consistent typography, spacing, colour and visual hierarchy.",
+        [
+          "CreditControl",
+          "African Conservation Development Group",
+          "GreatBingo"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "HTML structure",
+        "I structure content with semantic headings, sections and links to support readable, maintainable pages.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Responsive layout",
+        "I adapt layouts, spacing and content flow to work across desktop, tablet and mobile screens.",
+        [
+          "CreditControl",
+          "Weather Plugin",
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "CSS animations",
+        "I create transitions and animations that communicate interface changes and provide clear visual feedback.",
+        [
+          "Weather Plugin",
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "JavaScript events",
+        "I connect interface actions to JavaScript behaviour through pointer, keyboard and input events.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Reusable components",
+        "I build reusable page sections and interface patterns to keep layouts consistent and simplify updates.",
+        [
+          "Pal.community",
+          "GreatBingo"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "AJAX handling and configuration",
+        "I develop interfaces that load functionality and refresh data independently of the page, allowing visitors to continue without a full page reload.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Dynamic interfaces",
+        "I update interface content, appearance and feedback in response to changing data and application state.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Container queries",
+        "I adapt component layouts to the space available within their container.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Keyboard access",
+        "I provide focusable controls and visible focus states so visitors can navigate with a keyboard.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Touch interaction",
+        "I implement touch controls and clear selection feedback for mobile visitors.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Frontend skill",
+        "Reduced motion",
+        "I adapt animations to the visitor’s motion preferences while keeping controls and content accessible.",
+        [
+          "This portfolio"
+        ]
+      ]
+    ]
   },
   {
-    name: 'Backend',
-    stars: [
-      [24, 28, 'Weather Plugin', 'Plugin architecture', 'Organised the plugin’s server-side logic into PHP classes and used the WordPress Plugin API to register widgets and shortcodes.'],
-      [52, 71, 'Weather Plugin', 'Weather data caching', 'Used WordPress transients to cache weather API data between requests.'],
-      [78, 36, 'Immedia Ecosystem', 'Legacy code maintenance', 'Updated custom PHP functionality on established WordPress sites as part of ongoing platform maintenance.'],
-    ],
+    "name": "Backend",
+    "stars": [
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "Plugin creation",
+        "I develop custom WordPress plugins in PHP, organising functionality into maintainable components and integrating it with the WordPress lifecycle.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "PHP data caching",
+        "I use WordPress transients to cache external data, reduce repeated requests and control when cached content expires.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "PHP maintenance",
+        "I maintain and update custom PHP functionality in established WordPress installations.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "PHP administration settings",
+        "I build administration screens that allow site managers to configure plugin behaviour.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "PHP API integration",
+        "I connect PHP functionality to external services and make returned data available to site features.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "PHP HTTP requests",
+        "I configure server-side requests to retrieve external data for use within a website.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "PHP configuration",
+        "I expose application options through WordPress settings so functionality can be configured without editing source code.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "PHP classes and organisation",
+        "I organise server-side logic into PHP classes to keep responsibilities clear and support ongoing maintenance.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "WordPress hooks",
+        "I register plugin features through WordPress actions and filters to integrate custom behaviour with the platform.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Widgets and shortcodes",
+        "I create PHP widgets and shortcodes that let editors place custom functionality throughout a WordPress site.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ]
+    ]
   },
   {
-    name: 'UX / UI',
-    stars: [
-      [18, 58, 'CreditControl', 'Responsive layout', 'Reworked content placement and adapted the site layout so it worked on smaller screens.'],
-      [53, 28, 'Weather Plugin', 'Weather display states', 'Used weather-specific backgrounds and icons to make changing conditions easy to recognise.'],
-      [79, 71, 'This portfolio', 'Interactive skill map', 'Connected mouse, keyboard and touch interactions to the same project preview.'],
-    ],
+    "name": "UX / UI",
+    "stars": [
+      [
+        0,
+        0,
+        "CreditControl",
+        "Responsive design",
+        "I arrange content and interface controls to remain clear and usable across screen sizes.",
+        [
+          "CreditControl"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "Interface states",
+        "I use visual states, icons and feedback to communicate changing data and application behaviour.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "This portfolio",
+        "Interaction design",
+        "I connect pointer, keyboard and touch interactions to consistent interface outcomes.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "African Conservation Development Group",
+        "Multilingual navigation",
+        "I organise language switching and equivalent page structures to help visitors find content in their preferred language.",
+        [
+          "African Conservation Development Group"
+        ]
+      ],
+      [
+        0,
+        0,
+        "This portfolio",
+        "Keyboard navigation",
+        "I implement keyboard controls with clear focus behaviour and predictable navigation.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Pal.community",
+        "Storefront design",
+        "I arrange product and supporting content into reusable sections that support browsing and purchasing.",
+        [
+          "Pal.community"
+        ]
+      ],
+      [
+        0,
+        0,
+        "This portfolio",
+        "Information hierarchy",
+        "I prioritise headings, descriptions and actions so visitors can understand the interface and find relevant details.",
+        [
+          "This portfolio"
+        ]
+      ],
+      [
+        0,
+        0,
+        "This portfolio",
+        "Accessible controls",
+        "I use labelled controls, visible focus indicators and keyboard-operable interface elements.",
+        [
+          "This portfolio"
+        ]
+      ]
+    ]
   },
   {
-    name: 'Database',
-    stars: [
-      [25, 70, 'Immedia Ecosystem', 'Database maintenance', 'Maintained databases behind high-traffic institutional WordPress sites as part of regular platform upkeep.'],
-      [52, 25, 'SQL use case', 'Check content records', 'An example query can count content records by type and status before scheduled maintenance.'],
-      [79, 62, 'SQL use case', 'Verify restored data', 'Read-only counts can help compare a restored database with a baseline captured before recovery.'],
-    ],
+    "name": "Database",
+    "stars": [
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Database maintenance",
+        "I maintain databases supporting WordPress websites as part of routine platform upkeep.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Content record inspection",
+        "Use case — count records by type and status to establish a baseline before maintenance.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Restored data verification",
+        "Use case — compare read-only record counts against a baseline to check restored data.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Date filtering",
+        "Use case — filter records by date to focus an audit on a specific period.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Grouped reporting",
+        "Use case — group records by status to produce a summary for a content review.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Read-only diagnostics",
+        "Use case — inspect counts and recent records without changing production content.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Record comparison",
+        "Use case — compare grouped records to understand content distribution and identify unexpected differences.",
+        [
+          "SQL use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "SQL use case",
+        "Relationship checks",
+        "Use case — compare related tables to identify records with missing relationships.",
+        [
+          "SQL use case"
+        ]
+      ]
+    ]
   },
   {
-    name: 'CMS',
-    stars: [
-      [20, 32, 'Pal.community', 'E-commerce setup', 'Built the page layout with Elementor and configured WooCommerce for the shop’s needs.'],
-      [49, 68, 'DUT', 'Institutional site maintenance', 'Managed content updates and supported backend functionality across several DUT sites, including the main website.'],
-      [80, 29, 'African Conservation Development Group', 'Bilingual website', 'Added a language-switching plugin and built French versions of new and existing pages.'],
-    ],
+    "name": "CMS",
+    "stars": [
+      [
+        0,
+        0,
+        "Pal.community",
+        "E-commerce configuration",
+        "I configure WooCommerce and build storefront layouts to support site requirements.",
+        [
+          "Pal.community"
+        ]
+      ],
+      [
+        0,
+        0,
+        "DUT",
+        "Website maintenance",
+        "I manage content updates and support backend functionality across institutional WordPress websites.",
+        [
+          "DUT"
+        ]
+      ],
+      [
+        0,
+        0,
+        "African Conservation Development Group",
+        "Multilingual content",
+        "I configure language switching and maintain equivalent content across multiple languages.",
+        [
+          "African Conservation Development Group"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "Widgets and shortcodes",
+        "I provide reusable content features that editors can place in different areas of a WordPress website.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "GreatBingo",
+        "Themes and page builders",
+        "I assemble and customise page layouts with WordPress themes and Elementor.",
+        [
+          "GreatBingo"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Weather Plugin",
+        "WordPress Plugin API",
+        "I register custom functionality through the WordPress Plugin API to extend the platform.",
+        [
+          "Weather Plugin"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Pal.community",
+        "WooCommerce setup",
+        "I configure store features and page structures to support commercial requirements.",
+        [
+          "Pal.community"
+        ]
+      ],
+      [
+        0,
+        0,
+        "DUT",
+        "Content management",
+        "I maintain website content and page structure across multiple WordPress installations.",
+        [
+          "DUT"
+        ]
+      ]
+    ]
   },
   {
-    name: 'Web operations',
-    stars: [
-      [24, 66, 'Immedia Ecosystem', 'Automated backups', 'Set up automated website backups as part of regular web server management.'],
-      [52, 33, 'Immedia Ecosystem', 'Apache troubleshooting', 'Used Apache error logs to investigate issues and monitored web server processes.'],
-      [78, 71, 'Immedia Ecosystem', 'CMS hardening', 'Applied WordPress hardening measures to reduce the risk of unauthorised access.'],
-    ],
+    "name": "Security",
+    "stars": [
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Automated backups",
+        "I configure automated website backups as part of regular platform and server management.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Apache troubleshooting",
+        "I investigate website issues through Apache error logs and web server process monitoring.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "WordPress hardening",
+        "I apply WordPress hardening measures to reduce opportunities for unauthorised access.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Process monitoring",
+        "I monitor server processes to help identify operational issues affecting websites.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Resource management",
+        "I review and optimise server resources as part of ongoing web server maintenance.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Incident diagnosis",
+        "I investigate production issues using server logs and process monitoring.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Web operations use case",
+        "Backup verification",
+        "Use case — restore a backup into a controlled environment and verify the result before relying on it for recovery.",
+        [
+          "Web operations use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Immedia Ecosystem",
+        "Server hardening",
+        "I apply server and CMS hardening measures while maintaining website availability.",
+        [
+          "Immedia Ecosystem"
+        ]
+      ]
+    ]
   },
   {
-    name: 'Analytics',
-    stars: [
-      [24, 36, 'Google Analytics Certification · 2026', 'Website measurement', 'Earned the Google Analytics certification. A typical use is checking which pages visitors land on and what they do next.'],
-      [51, 70, 'Google AdSense use case', 'Ad performance', 'A publisher can compare ad impressions and earnings across pages to understand how placements perform.'],
-      [78, 34, 'Google Ad Manager use case', 'Ad inventory', 'A publisher can organise ad slots into units and use delivery reports to review how that inventory is used.'],
-    ],
-  },
+    "name": "Analytics",
+    "stars": [
+      [
+        0,
+        0,
+        "Google Analytics Certification · 2026",
+        "Website measurement",
+        "I hold the Google Analytics certification and use website measurement concepts to interpret visitor behaviour.",
+        [
+          "Google Analytics Certification · 2026"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google AdSense use case",
+        "Advertising performance",
+        "Use case — compare ad impressions and earnings across pages to understand placement performance.",
+        [
+          "Google AdSense use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google Ad Manager use case",
+        "Advertising inventory",
+        "Use case — organise ad slots into inventory units and review delivery reports.",
+        [
+          "Google Ad Manager use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google Analytics use case",
+        "Acquisition channels",
+        "Use case — compare traffic from search, referrals and campaigns to understand how visitors arrive.",
+        [
+          "Google Analytics use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google Analytics use case",
+        "Key actions",
+        "Use case — measure important actions such as form submissions and contact-link clicks.",
+        [
+          "Google Analytics use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google Analytics use case",
+        "Landing-page analysis",
+        "Use case — compare engagement across entry pages to understand how visitors begin their journeys.",
+        [
+          "Google Analytics use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google AdSense use case",
+        "Placement comparison",
+        "Use case — compare impressions and earnings across advertising placements.",
+        [
+          "Google AdSense use case"
+        ]
+      ],
+      [
+        0,
+        0,
+        "Google Ad Manager use case",
+        "Delivery monitoring",
+        "Use case — review advertising delivery and performance by inventory unit.",
+        [
+          "Google Ad Manager use case"
+        ]
+      ]
+    ]
+  }
 ];
-
 const skies = [
   ['#5b3421', '18% 68%', 'sepia(.58) saturate(1.28) brightness(.80)'],
   ['#423369', '86% 20%', 'hue-rotate(15deg) saturate(1.35) brightness(.72)'],
@@ -66,77 +670,8 @@ const skies = [
   ['#6b242a', '92% 75%', 'sepia(.55) hue-rotate(-42deg) saturate(1.65) brightness(.72)'],
   ['#6e4a24', '70% 36%', 'sepia(.76) saturate(1.6) brightness(.87)'],
 ];
-const additionalStars = [
-  [
-    [37, 42, 'Pal.community', 'Reusable page sections', 'Built page sections in Elementor from reusable templates to establish a consistent site layout.'],
-    [63, 73, 'GreatBingo', 'Theme-based styling', 'Used OceanWP and Elementor to build the site’s layout and visual presentation.'],
-  ],
-  [
-    [32, 52, 'Weather Plugin', 'Admin settings', 'Built a WordPress settings screen to configure the plugin.'],
-    [64, 51, 'Weather Plugin', 'Weather API integration', 'Connected the plugin to an external weather API to display live conditions.'],
-  ],
-  [
-    [33, 32, 'African Conservation Development Group', 'Navigation between languages', 'Added a language switcher and organised equivalent English and French pages.'],
-    [56, 67, 'This portfolio', 'Keyboard navigation', 'Keyboard events open the skill presentation and let visitors move between constellations.'],
-  ],
-  [
-    [35, 39, 'SQL use case', 'Filter content by date', 'A date filter can narrow a content audit to records added in a particular period.'],
-    [67, 43, 'SQL use case', 'Group results for an audit', 'Grouping records by status can produce a summary for a content review.'],
-  ],
-  [
-    [39, 25, 'Weather Plugin', 'Widgets and shortcodes', 'The plugin supports both insertion methods, so editors can display weather in different parts of a WordPress site.'],
-    [62, 53, 'GreatBingo', 'WordPress theme and page builder', 'Used OceanWP as the base theme and Elementor to assemble the pages.'],
-  ],
-  [
-    [36, 25, 'Immedia Ecosystem', 'Process monitoring', 'Monitored server processes as part of keeping production websites operational.'],
-    [65, 52, 'Immedia Ecosystem', 'Resource management', 'Optimised server resources as part of regular web server management.'],
-  ],
-  [
-    [35, 56, 'Google Analytics use case', 'Compare acquisition channels', 'A traffic acquisition report can show how visitors arrive through search, referrals, or campaigns.'],
-    [66, 55, 'Google Analytics use case', 'Track a key action', 'A key event can measure actions such as a form submission or a click on a contact link.'],
-  ],
-];
-const frontendStars = [
-  [31, 67, 'CSS styling', 'I use CSS to establish hierarchy and adapt colour, spacing, and presentation to the design.', ['CreditControl', 'African Conservation Development Group', 'GreatBingo']],
-  [45, 22, 'HTML structure', 'Organise content into headings, sections, and links so the page is easier to navigate and maintain.', ['This portfolio']],
-  [58, 26, 'Responsive layout', 'Reflow content and spacing for narrow screens while preserving the page’s reading order.', ['CreditControl', 'Weather Plugin', 'This portfolio']],
-  [61, 44, 'CSS animations', 'Use motion to draw attention to a change in state, such as a weather update or an active star.', ['Weather Plugin', 'This portfolio']],
-  [50, 53, 'JavaScript events', 'Handle pointer and keyboard input so visitors can explore previews without leaving the scene.', ['This portfolio']],
-  [34, 50, 'Reusable components', 'Build repeatable sections so layout and content can evolve without redesigning each page.', ['Pal.community', 'GreatBingo']],
-  [20, 57, 'AJAX refresh', 'Refresh the weather reading in place so the visitor can keep their place on the page.', ['Weather Plugin']],
-  [20, 79, 'Dynamic presentation', 'Update the visual state when the data changes, such as showing backgrounds and icons for the current weather.', ['Weather Plugin']],
-  [38, 84, 'Container queries', 'Change the number of columns based on the width of a component’s container.', ['This portfolio']],
-  [69, 57, 'Keyboard access', 'Use focusable controls and visible focus styles so keyboard users can reach the same details.', ['This portfolio']],
-  [81, 69, 'Touch interaction', 'Make controls tappable and preserve an on-screen preview when a visitor selects a star.', ['This portfolio']],
-  [66, 85, 'Reduced motion', 'Respect the visitor’s motion preference when playing the camera transition and other effects.', ['This portfolio']],
-].map(([x, y, skill, description, projects]) => [x, y, 'Frontend skill', skill, description, projects]);
 
-const expandedStars = [
-  [],
-  [[25, 74, 'Weather Plugin', 'HTTP requests', 'Connect an application to an external weather service and make the result available to the site.'],
-   [51, 43, 'Weather Plugin', 'PHP configuration', 'Expose plugin configuration through WordPress settings.'],
-   [79, 65, 'Immedia Ecosystem', 'Maintaining custom functionality', 'Keep existing backend behaviour working while updating legacy WordPress installations.']],
-  [[21, 30, 'Pal.community', 'Storefront layout', 'Assemble the storefront from repeatable sections that support the site’s commercial needs.'],
-   [58, 51, 'This portfolio', 'Information hierarchy', 'Give the active skill a clear heading and put the project explanation next to the interactive stars.'],
-   [74, 37, 'This portfolio', 'Accessible controls', 'Use labelled buttons, visible focus indicators, and a keyboard-operable settings panel.']],
-  [[18, 46, 'SQL use case', 'Read-only diagnostics', 'Inspect counts and recent records with read-only queries during a content audit.'],
-   [47, 64, 'SQL use case', 'Compare grouped records', 'Group by content type and status to inspect how records are distributed.'],
-   [77, 29, 'SQL use case', 'Find missing relationships', 'Compare related tables to flag records whose expected counterpart is missing.']],
-  [[19, 60, 'Weather Plugin', 'WordPress Plugin API', 'Register the plugin’s front-facing features inside WordPress.'],
-   [54, 33, 'Pal.community', 'WooCommerce configuration', 'Configure store functionality to support the site’s commercial requirements.'],
-   [80, 70, 'DUT', 'Content maintenance', 'Manage content updates across multiple institutional websites.']],
-  [[25, 35, 'Immedia Ecosystem', 'Incident diagnosis', 'Investigate production issues using server logs and process monitoring.'],
-   [49, 76, 'Web operations use case', 'Backup verification', 'Test a restoration against a controlled copy before relying on backups for recovery.'],
-   [74, 26, 'Immedia Ecosystem', 'Server hardening', 'Reduce the chance of unauthorised access while maintaining WordPress installations.']],
-  [[21, 72, 'Google Analytics use case', 'Landing-page analysis', 'Review the pages visitors enter on and compare engagement across entry points.'],
-   [52, 23, 'Google AdSense use case', 'Compare placements', 'Compare impressions and earnings across ad placements.'],
-   [81, 72, 'Google Ad Manager use case', 'Monitor ad delivery', 'Use ad delivery reports to review performance by inventory unit.']],
-];
-
-function skillStars(index) {
-  if (index === 7) return recovery;
-  return index === 0 ? frontendStars : [...trees[index].stars, ...additionalStars[index], ...expandedStars[index]];
-}
+function skillStars(index) { return index === 7 ? recovery : trees[index].stars; }
 
 const ids = ['frontend','backend','design','database','cms','shield','analytics','sword'];
 const names = ['Frontend Development','Backend Development','UX/UI Design','Database Management','Content Management Systems','Web Security Hardening','Analytics and Advertising','Web Malware Cleanup'];
@@ -188,7 +723,7 @@ let transitioning = false;
 let pendingTransition = [];
 const detail = document.querySelector('#preview-detail');
 const heading = document.querySelector('#stack-title');
-const chapter = document.querySelector('#chapter');
+
 const writtenCV = document.querySelector('#written-cv');
 const cvFooter = document.querySelector('#cv-footer');
 const previous = document.querySelector('#prev-tree');
@@ -234,7 +769,7 @@ function drawMap() {
 function showStar(button, [, , projectName, exampleTitle, description, relatedProjects = [projectName]]) {
   nodes.querySelector('[data-active]')?.removeAttribute('data-active');
   button.setAttribute('data-active', '');
-  project.textContent = projectName;
+  project.textContent = '';
   title.textContent = exampleTitle;
   detail.textContent = description;
   projectList.replaceChildren();
@@ -271,7 +806,7 @@ function selectTree(index) {
   layers[visibleLayer].removeAttribute('data-visible');
   visibleLayer = 1 - visibleLayer;
 
-  chapter.textContent = 'Constellation ' + (index + 1) + ' of ' + trees.length;
+
   heading.textContent = names[index];
   previous.disabled = index === 0;
   next.textContent = index === trees.length - 1 ? 'Read the CV' : 'Next sky';

@@ -134,6 +134,14 @@ const constellationLayouts = {
       [
         0.66,
         0.25
+      ],
+      [
+        0.22,
+        0.48
+      ],
+      [
+        0.79,
+        0.48
       ]
     ],
     "edges": [
@@ -168,6 +176,14 @@ const constellationLayouts = {
       [
         0,
         7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        9
       ]
     ]
   },

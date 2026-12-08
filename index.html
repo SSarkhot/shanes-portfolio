@@ -8,34 +8,34 @@
   <title>Shane Sarkhot | Web Developer</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="constellations.css?v=world1">
-  <link rel="stylesheet" href="game.css?v=skyfix1">
+  <link rel="stylesheet" href="game.css?v=clean1">
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/howler.min.js" defer></script>
-  <script src="game.js?v=atmosphere2" defer></script>
-  <script type="module" src="world.js?v=atmosphere2"></script>
-  <script src="atmosphere.js" defer></script>
+  <script src="game.js?v=clean1" defer></script>
+  <script type="module" src="world.js?v=clean1"></script>
+  <script src="atmosphere.js?v=clean1" defer></script>
   <script src="portfolio.js" defer></script>
-  <script src="atlas-layout.js" defer></script>
-  <script src="constellations.js?v=atmosphere2" defer></script>
+  <script src="atlas-layout.js?v=clean1" defer></script>
+  <script src="constellations.js?v=clean1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <div id="presentation" class="presentation">
       <div class="mountain-fallback" aria-hidden="true"></div>
-      <div class="image-atmosphere" aria-hidden="true"><div class="aurora"></div><div class="cloud-veil"></div><canvas id="weather-canvas"></canvas></div>
+      <div class="image-atmosphere" aria-hidden="true"><div class="aurora"></div><canvas id="weather-canvas"></canvas></div>
       <canvas id="world-canvas" aria-hidden="true"></canvas>
       <div class="world-shade" aria-hidden="true"></div>
       <div class="sky" aria-hidden="true"><div class="sky-layer"></div><div class="sky-layer"></div></div>
       <section class="landing" id="intro" aria-labelledby="intro-title">
         <div>
           <h1 id="intro-title">Shane Sarkhot</h1>
-          <p>Web Developer · Durban</p>
-          <nav class="compass" aria-label="Choose your route">
+          <p>Web Developer</p>
+          <nav class="compass character-menu" aria-label="Choose your route">
             <a href="#stack" data-enter-skills>Skills</a>
-            <a href="#career" data-journal>Journal</a>
+            <a href="#profile" data-journal>About</a>
             <a href="#projects" data-journal>Projects</a>
-            <a href="#profile" data-journal>Profile</a>
+            <a href="#contact" data-journal>Contact</a>
           </nav>
           <button type="button" data-settings class="settings-control">Settings</button>
         </div>
@@ -46,24 +46,15 @@
       </section>
       <noscript><p class="wrap">Explore my work in the <a href="#career">written CV</a>.</p></noscript>
       <section id="stack" class="skill-scene" aria-labelledby="stack-title" hidden>
-        <header class="scene-bar">
-          <a href="#intro" data-return>Return to the beginning</a>
-          <div class="scene-actions">
-            <a href="#projects" data-journal>Projects</a>
-            <a href="#career" data-open-cv>Read the CV</a>
-            <button type="button" data-settings class="settings-control">Settings</button>
-          </div>
-        </header>
         <p class="skill-instructions">Drag the heavens or use ← → to travel. Select a star to look closer.</p>
         <div class="skill-layout">
           <div class="constellation-panel">
             <header class="skill-heading">
-              <p id="chapter" class="eyebrow"></p>
               <h2 id="stack-title" tabindex="-1"></h2>
-              <div class="experience-bar" role="meter" aria-label="Self-assessed experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Full experience">
+              <div class="experience-bar" role="meter" aria-label="Self-assessed experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Intermediate">
                 <span aria-hidden="true"></span>
               </div>
-              <p class="experience-label" aria-hidden="true">Full experience</p>
+              <p class="experience-label" aria-hidden="true">Intermediate</p>
             </header>
             <div id="star-map" class="star-map" role="group" aria-label="Skill examples">
               <img id="celestial-symbol" alt="">
@@ -72,7 +63,7 @@
             </div>
           </div>
           <article class="star-preview" aria-labelledby="preview-title">
-            <p id="preview-project" class="eyebrow"></p>
+            <p id="preview-project" class="eyebrow" hidden></p>
             <h3 id="preview-title"></h3>
             <p id="preview-detail"></p>
             <ul id="preview-project-links" aria-label="Related project entries" hidden></ul>
@@ -80,6 +71,7 @@
           </article>
         </div>
         <footer class="scene-controls" aria-label="Constellation navigation">
+          <a href="#intro" data-return class="return-control">Return</a>
           <button id="prev-tree" type="button">Previous sky</button>
           <div id="skill-select" class="skill-select" role="group" aria-label="Choose a skill tree"></div>
           <button id="next-tree" type="button">Next sky</button>

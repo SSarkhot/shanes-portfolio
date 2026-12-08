@@ -1,14 +1,14 @@
 const trees = [
   {
-    name: 'HTML / CSS',
+    name: 'Frontend',
     stars: [
-      [20, 69, 'CreditControl', 'Responsive layout', 'Reworked content placement and adapted the site layout so it worked on smaller screens.'],
-      [52, 29, 'African Conservation Development Group', 'Page styling', 'Updated page layouts and styles during the site overhaul, including layouts for the French-language pages.'],
+      [20, 69, 'Weather Plugin', 'JavaScript · AJAX refresh', 'Refreshed weather readings in place without reloading the page.'],
+      [52, 29, 'African Conservation Development Group', 'HTML and CSS · Page styling', 'Updated page layouts and styles during the site overhaul, including layouts for the French-language pages.'],
       [80, 58, 'This portfolio', 'Container queries', 'Built the layout demo below so its cards switch from three columns to one based on the width of their container.'],
     ],
   },
   {
-    name: 'PHP',
+    name: 'Backend',
     stars: [
       [24, 28, 'Weather Plugin', 'Plugin architecture', 'Organised the plugin’s server-side logic into PHP classes and used the WordPress Plugin API to register widgets and shortcodes.'],
       [52, 71, 'Weather Plugin', 'Weather data caching', 'Used WordPress transients to cache weather API data between requests.'],
@@ -16,15 +16,15 @@ const trees = [
     ],
   },
   {
-    name: 'JavaScript',
+    name: 'UX / UI',
     stars: [
-      [18, 58, 'Weather Plugin', 'AJAX refresh', 'Refreshed weather readings in place so visitors could see updated data without reloading the page.'],
-      [53, 28, 'Weather Plugin', 'Weather display states', 'Used current conditions to drive changes in the display, including weather-specific backgrounds and icons.'],
+      [18, 58, 'CreditControl', 'Responsive layout', 'Reworked content placement and adapted the site layout so it worked on smaller screens.'],
+      [53, 28, 'Weather Plugin', 'Weather display states', 'Used weather-specific backgrounds and icons to make changing conditions easy to recognise.'],
       [79, 71, 'This portfolio', 'Interactive skill map', 'Connected mouse, keyboard and touch interactions to the same project preview.'],
     ],
   },
   {
-    name: 'SQL',
+    name: 'Database',
     stars: [
       [25, 70, 'Immedia Ecosystem', 'Database maintenance', 'Maintained databases behind high-traffic institutional WordPress sites as part of regular platform upkeep.'],
       [52, 25, 'SQL use case', 'Check content records', 'An example query can count content records by type and status before scheduled maintenance.'],
@@ -32,7 +32,7 @@ const trees = [
     ],
   },
   {
-    name: 'WordPress',
+    name: 'CMS',
     stars: [
       [20, 32, 'Pal.community', 'E-commerce setup', 'Built the page layout with Elementor and configured WooCommerce for the shop’s needs.'],
       [49, 68, 'DUT', 'Institutional site maintenance', 'Managed content updates and supported backend functionality across several DUT sites, including the main website.'],
@@ -76,7 +76,7 @@ const additionalStars = [
     [64, 51, 'Weather Plugin', 'Weather API integration', 'Connected the plugin to an external weather API to display live conditions.'],
   ],
   [
-    [33, 32, 'JavaScript use case', 'Loading and error states', 'During a data refresh, JavaScript can show progress or an error while keeping the previous result visible.'],
+    [33, 32, 'African Conservation Development Group', 'Navigation between languages', 'Added a language switcher and organised equivalent English and French pages.'],
     [56, 67, 'This portfolio', 'Keyboard navigation', 'Keyboard events open the skill presentation and let visitors move between constellations.'],
   ],
   [
@@ -106,6 +106,12 @@ const links = [
   [[0,3],[3,1],[1,4],[4,2],[0,2]],
 ];
 
+const projectRoutes = {
+  'Weather Plugin': '#weather', 'DUT': '#dut', 'Pal.community': '#pal',
+  'African Conservation Development Group': '#acdg', CreditControl: '#creditcontrol',
+  GreatBingo: '#greatbingo', 'This portfolio': '#demo', 'Immedia Ecosystem': '#career',
+};
+
 const stage = document.querySelector('#presentation');
 const intro = document.querySelector('#intro');
 const section = document.querySelector('#stack');
@@ -115,6 +121,11 @@ const canvas = map.querySelector('canvas');
 const nodes = document.querySelector('#star-nodes');
 const project = document.querySelector('#preview-project');
 const title = document.querySelector('#preview-title');
+const projectLink = document.querySelector('#preview-link');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const journalRoutes = new Set(['#career', '#projects', '#profile', '#education', '#journey', '#demo', '#contact', ...Object.values(projectRoutes)]);
+let transitioning = false;
+let pendingTransition = [];
 const detail = document.querySelector('#preview-detail');
 const heading = document.querySelector('#stack-title');
 const chapter = document.querySelector('#chapter');
@@ -164,11 +175,14 @@ function showStar(button, [, , projectName, exampleTitle, description]) {
   project.textContent = projectName;
   title.textContent = exampleTitle;
   detail.textContent = description;
+  projectLink.hidden = !projectRoutes[projectName];
+  if (!projectLink.hidden) projectLink.href = projectRoutes[projectName];
 }
 
 function selectTree(index) {
   if (current === index) return;
   current = index;
+  window.portfolioWorld?.constellation(index);
   const tree = trees[index];
   const [color, position, filter] = skies[index];
   const incoming = layers[1 - visibleLayer];
@@ -220,27 +234,92 @@ function setCVVisible(show) {
   stage.hidden = show;
 }
 
-function openSky() {
-  setCVVisible(false);
-  if (section.hidden) {
-    intro.hidden = true;
-    section.hidden = false;
-    section.setAttribute('data-entering', '');
-    stage.dataset.view = 'sky';
-    stage.setAttribute('data-arrival', '');
-    selectTree(0);
+function navigate(hash, updateHistory) {
+  if (updateHistory && location.hash !== hash) history.pushState(null, '', hash);
+}
+
+function cameraTransition(toSky, animate) {
+  if (transitioning) return;
+  const duration = animate && !reducedMotion.matches ? 2.5 : 0;
+  const source = toSky ? intro : section;
+  const destination = toSky ? section : intro;
+  transitioning = duration > 0;
+  stage.toggleAttribute('data-travelling', transitioning);
+  stage.toggleAttribute('data-pitch', toSky);
+  source.inert = transitioning;
+  if (toSky && current < 0) selectTree(0);
+  if (window.portfolioWorld?.ready) window.portfolioWorld.travel(toSky, duration);
+
+  const reveal = () => {
+    source.hidden = true;
+    source.inert = false;
+    destination.hidden = false;
+    destination.inert = transitioning;
+    stage.dataset.view = toSky ? 'sky' : 'pass';
+    if (toSky) drawMap();
+  };
+  const complete = () => {
+    transitioning = false;
+    stage.removeAttribute('data-travelling');
+    destination.inert = false;
+    (toSky ? heading : document.querySelector('[data-enter-skills]')).focus({ preventScroll: true });
+    stage.scrollIntoView({ behavior: 'instant' });
+    pendingTransition = [];
+  };
+  if (duration) {
+    pendingTransition = [setTimeout(reveal, 1350), setTimeout(complete, 2500)];
+  } else {
+    reveal();
+    complete();
   }
-  history.replaceState(null, '', '#stack');
-  heading.focus({ preventScroll: true });
+}
+
+function openSky(updateHistory = true) {
+  if (transitioning) return;
+  const fromJournal = stage.hidden;
+  setCVVisible(false);
+  navigate('#stack', updateHistory);
+  if (section.hidden) cameraTransition(true, !fromJournal && updateHistory);
+  else heading.focus({ preventScroll: true });
   stage.scrollIntoView({ behavior: 'instant' });
 }
 
-function openCV(anchor = '#career') {
+function openPass(updateHistory = true) {
+  if (transitioning) return;
+  const fromJournal = stage.hidden;
+  setCVVisible(false);
+  navigate('#intro', updateHistory);
+  if (intro.hidden) cameraTransition(false, !fromJournal && updateHistory);
+  else document.querySelector('[data-enter-skills]').focus({ preventScroll: true });
+  stage.scrollIntoView({ behavior: 'instant' });
+}
+
+function openCV(anchor = '#career', updateHistory = true) {
+  if (transitioning) return;
+  const target = document.querySelector(anchor);
+  if (!target) return;
   setCVVisible(true);
-  const career = document.querySelector(anchor);
-  history.replaceState(null, '', anchor);
-  career.focus({ preventScroll: true });
-  career.scrollIntoView({ behavior: 'instant' });
+  navigate(anchor, updateHistory);
+  if (target.matches('details')) target.open = true;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: 'instant' });
+}
+
+function followLocation() {
+  if (transitioning) {
+    pendingTransition.forEach(clearTimeout);
+    pendingTransition = [];
+    transitioning = false;
+    stage.removeAttribute('data-travelling');
+    intro.inert = section.inert = false;
+    const settledSky = !section.hidden;
+    stage.toggleAttribute('data-pitch', settledSky);
+    stage.dataset.view = settledSky ? 'sky' : 'pass';
+    if (window.portfolioWorld?.ready) window.portfolioWorld.travel(settledSky, 0);
+  }
+  if (journalRoutes.has(location.hash)) openCV(location.hash, false);
+  else if (location.hash === '#stack') openSky(false);
+  else openPass(false);
 }
 
 trees.forEach((tree, index) => {
@@ -262,7 +341,12 @@ next.addEventListener('click', () => {
 });
 
 stage.addEventListener('wheel', event => {
-  if (!section.hidden || event.deltaY <= 0 || event.ctrlKey) return;
+  if (event.ctrlKey || document.querySelector('#game-settings').open) return;
+  if (transitioning) {
+    event.preventDefault();
+    return;
+  }
+  if (!section.hidden || event.deltaY <= 0) return;
   event.preventDefault();
   openSky();
 }, { passive: false });
@@ -279,6 +363,12 @@ intro.addEventListener('touchend', event => {
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey ||
       event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (document.querySelector('#game-settings').open) return;
+  if (event.key === 'Escape' && (stage.hidden || !section.hidden)) {
+    event.preventDefault();
+    openPass();
+    return;
+  }
   const bounds = stage.getBoundingClientRect();
   if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
   if (section.hidden && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
@@ -286,37 +376,27 @@ document.addEventListener('keydown', event => {
     openSky();
   } else if (!section.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
     const destination = current + (event.key === 'ArrowLeft' ? -1 : 1);
-    if (destination < 0 || destination >= trees.length) return;
+    if (transitioning || destination < 0 || destination >= trees.length) return;
     event.preventDefault();
     selectTree(destination);
     heading.focus({ preventScroll: true });
   }
 });
 
-document.querySelector('[data-enter-skills]').addEventListener('click', event => {
-  event.preventDefault();
-  openSky();
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (link.matches('[data-enter-skills], [data-continue], [data-back-to-sky]')) {
+    event.preventDefault();
+    openSky();
+  } else if (link.matches('[data-return], [data-back-to-world]')) {
+    event.preventDefault();
+    openPass();
+  } else if (link.matches('[data-journal], [data-open-cv], #preview-link') && journalRoutes.has(link.hash)) {
+    event.preventDefault();
+    openCV(link.hash);
+  }
 });
-document.querySelector('[data-open-cv]').addEventListener('click', event => {
-  event.preventDefault();
-  openCV();
-});
-document.querySelector('[data-back-to-sky]').addEventListener('click', event => {
-  event.preventDefault();
-  openSky();
-});
-document.querySelector('[data-return]').addEventListener('click', event => {
-  event.preventDefault();
-  section.hidden = true;
-  intro.hidden = false;
-  current = -1;
-  stage.removeAttribute('data-view');
-  stage.removeAttribute('data-arrival');
-  section.removeAttribute('data-entering');
-  history.replaceState(null, '', location.pathname + location.search);
-  document.querySelector('[data-enter-skills]').focus({ preventScroll: true });
-  intro.scrollIntoView({ behavior: 'instant' });
-});
-if (['#career', '#demo', '#contact'].includes(location.hash)) openCV(location.hash);
-else if (location.hash === '#stack') openSky();
+window.addEventListener('popstate', followLocation);
+if (location.hash) followLocation();
 else setCVVisible(false);

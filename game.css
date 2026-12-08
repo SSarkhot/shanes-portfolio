@@ -1,0 +1,99 @@
+.presentation { background: #080d18; overflow-anchor: none; }
+#world-canvas, .mountain-fallback, .world-shade {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+#world-canvas { z-index: -3; opacity: 0; }
+.mountain-fallback {
+  z-index: -4;
+  background: #0a1023 url('pass.webp') center 60% / cover no-repeat;
+  transition: transform 2.5s cubic-bezier(.65,0,.2,1), opacity 2s;
+}
+.world-shade {
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #080b1238, transparent 58%), linear-gradient(#080b126e, transparent 36%, transparent 67%, #080b1299);
+}
+.presentation.world-ready #world-canvas { opacity: 1; }
+.presentation.world-ready .mountain-fallback, .presentation.world-ready .sky { visibility: hidden; }
+.presentation[data-pitch] .mountain-fallback { transform: translateY(65%) scale(1.2); opacity: 0; }
+.presentation .sky {
+  z-index: -2;
+  transform: translateY(-48%) scale(1.24);
+  transition: transform 2.5s cubic-bezier(.65,0,.2,1), opacity 1.2s;
+}
+.presentation[data-pitch] .sky { transform: none; opacity: 1; }
+.presentation:not([data-pitch]) .sky { opacity: 0; }
+.presentation[data-travelling] .continue,
+.presentation[data-travelling] .landing > div,
+.presentation[data-travelling]:not([data-pitch]) .skill-scene {
+  opacity: 0;
+  transform: translateY(2rem);
+  pointer-events: none;
+  transition: opacity .8s ease, transform 1.2s ease;
+}
+.presentation[data-travelling] .continue { animation: none; }
+.presentation[data-travelling][data-pitch] .skill-scene { animation: arrival 1s ease both; }
+@keyframes arrival { from { opacity: 0; transform: translateY(-1.8rem) scale(.97); } to { opacity: 1; transform: none; } }
+.landing h1 { font-size: clamp(3rem, 7.6vw, 7.8rem); text-shadow: 0 3px 25px #070c18; }
+.landing > div { transition: opacity .6s ease, transform .7s ease; }
+.landing p { letter-spacing: .14em; text-shadow: 0 2px 8px #000; }
+.compass {
+  width: min(100%, 27rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  align-items: center;
+  gap: .2rem;
+  margin: 1.7rem auto .9rem;
+  position: relative;
+}
+.compass::before {
+  grid-area: 2 / 2;
+  content: "";
+  width: 2.6rem; height: 2.6rem;
+  justify-self: center;
+  border: 1px solid #f0d9a6ad;
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 .3rem #101b31, inset 0 0 0 .37rem #f0d9a66e, 0 0 30px #adc8ff65;
+}
+.compass a, .settings-control {
+  min-height: 2.6rem;
+  display: inline-grid;
+  place-content: center;
+  padding: .32rem .7rem;
+  border: 1px solid #c9c6b868;
+  background: #080e1ac7;
+  color: var(--ink);
+}
+.compass a { font-family: var(--serif); font-size: 1.1rem; }
+.compass a:hover, .settings-control:hover { border-color: var(--accent); color: var(--accent); }
+.compass a:nth-child(1) { grid-area: 1 / 2; }
+.compass a:nth-child(2) { grid-area: 2 / 1; }
+.compass a:nth-child(3) { grid-area: 2 / 3; }
+.compass a:nth-child(4) { grid-area: 3 / 2; }
+.scene-actions, .journal-nav { display: flex; gap: .6rem 1.2rem; align-items: center; flex-wrap: wrap; }
+.journal-nav { padding-bottom: 2rem; }
+.journal-nav a, .project-inventory a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.journey { list-style: none; padding: 0 0 0 1.2rem; border-left: 1px solid var(--line); }
+.journey li { position: relative; padding-bottom: 1rem; color: var(--muted); }
+.journey li::before { content: "◆"; color: var(--accent); position: absolute; left: -1.58rem; }
+.journey strong { display: block; color: var(--ink); }
+.game-settings {
+  width: min(90vw, 25rem); max-height: 85svh; padding: 1.55rem;
+  color: var(--ink); background: #111827; border: 1px solid #f0d9a698;
+}
+.game-settings::backdrop { background: #03060bd6; }
+.game-settings h2 { font: 400 2.25rem var(--serif); }
+.game-settings label { display: block; margin-bottom: .65rem; }
+.game-settings input { accent-color: var(--accent); }
+.game-settings input[type=range] { width: 100%; margin-bottom: 1rem; }
+@media (max-width: 550px) {
+  .landing { padding-bottom: 7rem; }
+  .scene-bar { align-items: flex-start; }
+  .scene-actions { justify-content: flex-end; }
+}
+@media (max-height: 560px) {
+  .continue { position: static; margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presentation[data-travelling][data-pitch] .skill-scene { animation: none; }
+}

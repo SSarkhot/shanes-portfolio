@@ -7,21 +7,36 @@
   <meta name="theme-color" content="#080e1b">
   <title>Shane Sarkhot | Web Developer</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="constellations.css?v=cinematic">
+  <link rel="stylesheet" href="constellations.css?v=world1">
+  <link rel="stylesheet" href="game.css?v=world1">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/howler.min.js" defer></script>
+  <script src="game.js?v=world1" defer></script>
+  <script type="module" src="world.js?v=world1"></script>
   <script src="portfolio.js" defer></script>
-  <script src="constellations.js?v=cinematic" defer></script>
+  <script src="constellations.js?v=world1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <div id="presentation" class="presentation">
+      <div class="mountain-fallback" aria-hidden="true"></div>
+      <canvas id="world-canvas" aria-hidden="true"></canvas>
+      <div class="world-shade" aria-hidden="true"></div>
       <div class="sky" aria-hidden="true"><div class="sky-layer"></div><div class="sky-layer"></div></div>
       <section class="landing" id="intro" aria-labelledby="intro-title">
         <div>
           <h1 id="intro-title">Shane Sarkhot</h1>
-          <p>Web Developer</p>
+          <p>Web Developer · Durban</p>
+          <nav class="compass" aria-label="Choose your route">
+            <a href="#stack" data-enter-skills>Skills</a>
+            <a href="#career" data-journal>Journal</a>
+            <a href="#projects" data-journal>Projects</a>
+            <a href="#profile" data-journal>Profile</a>
+          </nav>
+          <button type="button" data-settings class="settings-control">Settings</button>
         </div>
-        <a class="continue" href="#stack" data-enter-skills>
+        <a class="continue" href="#stack" data-continue>
           Scroll to continue
           <span aria-hidden="true">⌃</span>
         </a>
@@ -30,7 +45,11 @@
       <section id="stack" class="skill-scene" aria-labelledby="stack-title" hidden>
         <header class="scene-bar">
           <a href="#intro" data-return>Return to the beginning</a>
-          <a href="#career" data-open-cv>Read the CV</a>
+          <div class="scene-actions">
+            <a href="#projects" data-journal>Projects</a>
+            <a href="#career" data-open-cv>Read the CV</a>
+            <button type="button" data-settings class="settings-control">Settings</button>
+          </div>
         </header>
         <header class="skill-heading">
           <p id="chapter" class="eyebrow"></p>
@@ -46,6 +65,7 @@
             <p id="preview-project" class="eyebrow"></p>
             <h3 id="preview-title"></h3>
             <p id="preview-detail"></p>
+            <a id="preview-link" href="#projects" hidden>Open journal entry</a>
             <a href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">Project history on LinkedIn</a>
           </article>
         </div>
@@ -57,7 +77,20 @@
       </section>
     </div>
     <div class="wrap written-cv" id="written-cv">
-      <a href="#stack" data-back-to-sky>Return to the constellations</a>
+      <nav class="journal-nav" aria-label="Journal sections">
+        <a href="#intro" data-back-to-world>Return to the pass</a>
+        <a href="#stack" data-back-to-sky>Constellations</a>
+        <a href="#career">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#profile">Profile</a>
+        <a href="#education">Achievements</a>
+        <a href="#journey">Map</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <section class="split" id="profile" tabindex="-1" aria-labelledby="profile-title">
+        <div><p class="eyebrow">Developer profile</p><h2 id="profile-title">Shane Sarkhot</h2></div>
+        <p>Web developer based in Durban, South Africa. I work across responsive interfaces, custom WordPress development and production site maintenance. Open to relocation.</p>
+      </section>
     <section id="career" class="career split" aria-labelledby="career-title" tabindex="-1">
       <div><p class="eyebrow">Career timeline</p><h2 id="career-title">Experience</h2><p>Development, coaching and volunteer work.</p></div>
       <div class="timeline">
@@ -72,7 +105,23 @@
         </details>
       </div>
     </section>
-    <section id="demo" class="split" aria-labelledby="demo-title">
+    <section id="projects" class="split" tabindex="-1" aria-labelledby="projects-title">
+      <div><p class="eyebrow">Project inventory</p><h2 id="projects-title">Completed projects</h2></div>
+      <div class="timeline project-inventory">
+        <details id="weather" open><summary><strong>Weather Plugin</strong><span class="org">PHP · WordPress Plugin API · JavaScript</span></summary><div class="role"><p>I built a plugin that displays live weather in widgets and shortcodes. The display refreshes in place, and WordPress transients cache API data between requests.</p><a href="https://github.com/SSarkhot/shane-wp-weather-plugin">Open the source repository</a></div></details>
+        <details id="dut"><summary><strong>Durban University of Technology</strong><span class="org">WordPress · Site maintenance</span></summary><div class="role"><p>I manage content and support backend functionality across several DUT sites, including the main institutional website.</p><a href="https://www.dut.ac.za/">Visit DUT</a></div></details>
+        <details id="pal"><summary><strong>Pal.community</strong><span class="org">Elementor · WooCommerce</span></summary><div class="role"><p>I built the storefront layout from reusable sections and configured WooCommerce around the shop’s requirements.</p></div></details>
+        <details id="acdg"><summary><strong>African Conservation Development Group</strong><span class="org">WordPress · Bilingual publishing</span></summary><div class="role"><p>I updated layouts and content, added a language switcher, and built French versions of existing and new pages.</p></div></details>
+        <details id="creditcontrol"><summary><strong>CreditControl</strong><span class="org">Responsive design · Site overhaul</span></summary><div class="role"><p>I took over the build, reworked the content layout, and adapted the site for smaller screens.</p></div></details>
+        <details id="greatbingo"><summary><strong>GreatBingo</strong><span class="org">WordPress · OceanWP · Elementor</span></summary><div class="role"><p>I built an informational site for the business and restaurant using OceanWP and Elementor.</p></div></details>
+        <p><a href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">Full project history on LinkedIn</a></p>
+      </div>
+    </section>
+    <section id="journey" class="split" tabindex="-1" aria-labelledby="journey-title">
+      <div><p class="eyebrow">Career map</p><h2 id="journey-title">The route so far</h2></div>
+      <ol class="journey"><li><strong>2015 · Durban</strong> Sea rescue volunteer</li><li><strong>2016 · Durban</strong> Assistant coach</li><li><strong>2019 · Damelin College</strong> IT diploma</li><li><strong>2020–present · Umhlanga</strong> WordPress developer at Immedia Ecosystem</li></ol>
+    </section>
+    <section id="demo" tabindex="-1" class="split" aria-labelledby="demo-title">
       <div>
         <p class="eyebrow">Interactive demo</p>
         <h2 id="demo-title">One layout, two widths.</h2>
@@ -98,11 +147,11 @@
         </div>
       </fieldset>
     </section>
-    <section class="split credentials" aria-labelledby="education">
-      <div><p class="eyebrow">Qualifications</p><h2 id="education">Education</h2></div>
-      <div><h3>Diploma of Information Technology</h3><p>Damelin College · NQF 6 · 2019</p><h3>Matric</h3><p>George Campbell · NQF 4 · 2014</p><h3>Analytics &amp; advertising</h3><p>Google Analytics, Google AdSense and Google Ad Manager</p></div>
+    <section class="split credentials" aria-labelledby="education-title" id="education" tabindex="-1">
+      <div><p class="eyebrow">Qualifications</p><h2 id="education-title">Achievements</h2></div>
+      <div><h3>Diploma of Information Technology</h3><p>Damelin College · NQF 6 · 2019</p><h3>Matric</h3><p>George Campbell · NQF 4 · 2014</p><h3>Google Analytics Certification</h3><p>Google Skillshop · 2026</p><h3>Analytics &amp; advertising</h3><p>Google Analytics, Google AdSense and Google Ad Manager</p></div>
     </section>
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section id="contact" tabindex="-1" class="contact" aria-labelledby="contact-title">
       <p class="eyebrow">Durban · Open to relocation</p>
       <h2 id="contact-title">Let’s talk.</h2>
       <div class="actions"><a id="email" class="primary" href="mailto:smsarkhot23@gmail.com">Email Shane</a><a class="secondary" href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">LinkedIn</a><button type="button" id="copy" class="secondary" hidden>Copy email</button></div>
@@ -111,5 +160,17 @@
     </div>
   </main>
   <footer class="wrap" id="cv-footer"><span>Shane Sarkhot</span><a href="#career">Back to CV</a></footer>
+  <dialog class="game-settings" id="game-settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <p>Set the atmosphere for your journey.</p>
+      <label><input id="ambient-toggle" type="checkbox"> Ambient sound</label>
+      <label for="ambient-volume">Volume</label>
+      <input id="ambient-volume" type="range" min="0" max="100" value="35">
+      <label><input id="graphics-toggle" type="checkbox" checked> 3D graphics</label>
+      <p id="audio-status" role="status"></p>
+      <button class="secondary">Return</button>
+    </form>
+  </dialog>
 </body>
 </html>

@@ -57,7 +57,58 @@ const trees = [
   },
 ];
 
-const explorer = document.querySelector('#skill-explorer');
+const skies = [
+  ['#5b3421', '18% 68%', 'sepia(.58) saturate(1.28) brightness(.80)'],
+  ['#423369', '86% 20%', 'hue-rotate(15deg) saturate(1.35) brightness(.72)'],
+  ['#0e585f', '55% 48%', 'hue-rotate(45deg) saturate(1.3) brightness(.85)'],
+  ['#315031', '24% 88%', 'sepia(.35) hue-rotate(65deg) brightness(.75)'],
+  ['#1d4175', '50% 16%', 'hue-rotate(-20deg) saturate(1.45) brightness(.78)'],
+  ['#6b242a', '92% 75%', 'sepia(.55) hue-rotate(-42deg) saturate(1.65) brightness(.72)'],
+  ['#6e4a24', '70% 36%', 'sepia(.76) saturate(1.6) brightness(.87)'],
+];
+const additionalStars = [
+  [
+    [37, 42, 'Pal.community', 'Reusable page sections', 'Built page sections in Elementor from reusable templates to establish a consistent site layout.'],
+    [63, 73, 'GreatBingo', 'Theme-based styling', 'Used OceanWP and Elementor to build the site’s layout and visual presentation.'],
+  ],
+  [
+    [32, 52, 'Weather Plugin', 'Admin settings', 'Built a WordPress settings screen to configure the plugin.'],
+    [64, 51, 'Weather Plugin', 'Weather API integration', 'Connected the plugin to an external weather API to display live conditions.'],
+  ],
+  [
+    [33, 32, 'JavaScript use case', 'Loading and error states', 'During a data refresh, JavaScript can show progress or an error while keeping the previous result visible.'],
+    [56, 67, 'This portfolio', 'Keyboard navigation', 'Keyboard events open the skill presentation and let visitors move between constellations.'],
+  ],
+  [
+    [35, 39, 'SQL use case', 'Filter content by date', 'A date filter can narrow a content audit to records added in a particular period.'],
+    [67, 43, 'SQL use case', 'Group results for an audit', 'Grouping records by status can produce a summary for a content review.'],
+  ],
+  [
+    [39, 25, 'Weather Plugin', 'Widgets and shortcodes', 'The plugin supports both insertion methods, so editors can display weather in different parts of a WordPress site.'],
+    [62, 53, 'GreatBingo', 'WordPress theme and page builder', 'Used OceanWP as the base theme and Elementor to assemble the pages.'],
+  ],
+  [
+    [36, 25, 'Immedia Ecosystem', 'Process monitoring', 'Monitored server processes as part of keeping production websites operational.'],
+    [65, 52, 'Immedia Ecosystem', 'Resource management', 'Optimised server resources as part of regular web server management.'],
+  ],
+  [
+    [35, 56, 'Google Analytics use case', 'Compare acquisition channels', 'A traffic acquisition report can show how visitors arrive through search, referrals, or campaigns.'],
+    [66, 55, 'Google Analytics use case', 'Track a key action', 'A key event can measure actions such as a form submission or a click on a contact link.'],
+  ],
+];
+const links = [
+  [[0,3],[3,1],[1,2],[2,4],[4,0],[3,4]],
+  [[0,3],[3,1],[1,4],[4,2],[0,4]],
+  [[0,3],[3,1],[1,4],[4,2],[0,4]],
+  [[0,3],[3,1],[1,4],[4,2],[2,0]],
+  [[0,3],[3,2],[2,4],[4,1],[1,0],[3,4]],
+  [[0,1],[1,3],[1,4],[4,2],[2,0]],
+  [[0,3],[3,1],[1,4],[4,2],[0,2]],
+];
+
+const stage = document.querySelector('#presentation');
+const intro = document.querySelector('#intro');
+const section = document.querySelector('#stack');
 const selector = document.querySelector('#skill-select');
 const map = document.querySelector('#star-map');
 const canvas = map.querySelector('canvas');
@@ -66,53 +117,77 @@ const project = document.querySelector('#preview-project');
 const title = document.querySelector('#preview-title');
 const detail = document.querySelector('#preview-detail');
 const heading = document.querySelector('#stack-title');
-const section = document.querySelector('#stack');
-const intro = document.querySelector('#intro');
-let activeTree;
+const chapter = document.querySelector('#chapter');
+const previous = document.querySelector('#prev-tree');
+const next = document.querySelector('#next-tree');
+const layers = [...document.querySelectorAll('.sky-layer')];
+let current = -1;
+let visibleLayer = 1;
+const skyImage = new Image();
+skyImage.src = 'sky.webp';
 
 function drawMap() {
   const { clientWidth: width, clientHeight: height } = map;
+  if (!width || !height || current < 0) return;
   const scale = window.devicePixelRatio || 1;
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   const context = canvas.getContext('2d');
-  if (!context || !width || !height) return;
+  if (!context) return;
   context.scale(scale, scale);
-  for (let index = 1; index <= 145; index += 1) {
-    const x = ((index * 19391) % 1459) / 1459 * width;
-    const y = ((index * index * 421) % 1481) / 1481 * height;
-    context.fillStyle = index % 9 === 0 ? '#b6dfff9e' : '#e2edff42';
+  for (let index = 1; index <= 105; index += 1) {
+    const x = ((index * 19391 + current * 201) % 1459) / 1459 * width;
+    const y = ((index * index * 421 + current * 157) % 1481) / 1481 * height;
+    context.fillStyle = index % 9 === 0 ? '#f8dfadab' : '#fff9e55c';
     context.fillRect(x, y, index % 9 === 0 ? 1.8 : 1, index % 9 === 0 ? 1.8 : 1);
   }
+  const stars = [...trees[current].stars, ...additionalStars[current]];
   context.beginPath();
-  activeTree.stars.forEach(([x, y], index) => {
-    const point = [x / 100 * width, y / 100 * height];
-    if (index === 0) context.moveTo(...point);
-    else context.lineTo(...point);
+  links[current].forEach(([from, to]) => {
+    const [x, y] = stars[from];
+    const [endX, endY] = stars[to];
+    context.moveTo(x / 100 * width, y / 100 * height);
+    context.lineTo(endX / 100 * width, endY / 100 * height);
   });
-  context.strokeStyle = '#9fdcff9e';
-  context.lineWidth = 1.5;
-  context.shadowColor = '#88bfff';
+  context.strokeStyle = '#e4f2ffca';
+  context.lineWidth = 1.35;
+  context.shadowColor = '#d1dcff';
   context.shadowBlur = 8;
   context.stroke();
 }
 
-function showStar(button, example) {
+function showStar(button, [, , projectName, exampleTitle, description]) {
   nodes.querySelector('[data-active]')?.removeAttribute('data-active');
   button.setAttribute('data-active', '');
-  const [, , projectName, exampleTitle, description] = example;
   project.textContent = projectName;
   title.textContent = exampleTitle;
   detail.textContent = description;
 }
 
-function selectTree(tree, selected) {
-  activeTree = tree;
-  selector.querySelectorAll('button').forEach(button => {
-    button.setAttribute('aria-pressed', String(button === selected));
+function selectTree(index) {
+  if (current === index) return;
+  current = index;
+  const tree = trees[index];
+  const [color, position, filter] = skies[index];
+  const incoming = layers[1 - visibleLayer];
+  incoming.style.setProperty('--cloud', color);
+  incoming.style.setProperty('--sky-image', 'url("sky.webp")');
+  incoming.style.setProperty('--sky-position', position);
+  incoming.style.setProperty('--sky-filter', filter);
+  incoming.setAttribute('data-visible', '');
+  layers[visibleLayer].removeAttribute('data-visible');
+  visibleLayer = 1 - visibleLayer;
+
+  chapter.textContent = 'Constellation ' + (index + 1) + ' of ' + trees.length;
+  heading.textContent = tree.name;
+  previous.disabled = index === 0;
+  next.textContent = index === trees.length - 1 ? 'Read the CV' : 'Next sky';
+  [...selector.children].forEach((button, item) => {
+    button.setAttribute('aria-pressed', String(item === index));
   });
   nodes.replaceChildren();
-  tree.stars.forEach(example => {
+  const stars = [...tree.stars, ...additionalStars[index]];
+  stars.forEach((example, item) => {
     const [x, y, projectName, exampleTitle, description] = example;
     const button = document.createElement('button');
     button.type = 'button';
@@ -121,7 +196,7 @@ function selectTree(tree, selected) {
     button.style.setProperty('--y', y + '%');
     button.setAttribute('aria-label', exampleTitle + ', ' + projectName);
     const accessibleDetail = document.createElement('span');
-    accessibleDetail.id = 'star-example-' + nodes.childElementCount;
+    accessibleDetail.id = 'star-example-' + item;
     accessibleDetail.hidden = true;
     accessibleDetail.textContent = description;
     button.setAttribute('aria-describedby', accessibleDetail.id);
@@ -131,49 +206,97 @@ function selectTree(tree, selected) {
     button.addEventListener('click', preview);
     nodes.append(button, accessibleDetail);
   });
-  showStar(nodes.firstElementChild, tree.stars[0]);
+  showStar(nodes.firstElementChild, stars[0]);
   map.classList.remove('tree-change');
   void map.offsetWidth;
   map.classList.add('tree-change');
   drawMap();
 }
 
-trees.forEach(tree => {
+function openSky() {
+  if (!section.hidden) return;
+  intro.hidden = true;
+  section.hidden = false;
+  section.setAttribute('data-entering', '');
+  stage.dataset.view = 'sky';
+  stage.setAttribute('data-arrival', '');
+  selectTree(0);
+  history.replaceState(null, '', '#stack');
+  heading.focus({ preventScroll: true });
+  stage.scrollIntoView({ behavior: 'instant' });
+}
+
+function openCV() {
+  const career = document.querySelector('#career');
+  history.replaceState(null, '', '#career');
+  career.focus({ preventScroll: true });
+  career.scrollIntoView();
+}
+
+trees.forEach((tree, index) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = tree.name;
-  button.addEventListener('click', () => selectTree(tree, button));
+  button.addEventListener('click', () => selectTree(index));
   selector.append(button);
 });
-explorer.hidden = false;
-selectTree(trees[0], selector.firstElementChild);
 new ResizeObserver(drawMap).observe(map);
 
-const enterSkills = () => {
-  heading.focus({ preventScroll: true });
-  section.scrollIntoView();
-};
+previous.addEventListener('click', () => {
+  selectTree(current - 1);
+  if (previous.disabled) heading.focus({ preventScroll: true });
+});
+next.addEventListener('click', () => {
+  if (current === trees.length - 1) openCV();
+  else selectTree(current + 1);
+});
+
+stage.addEventListener('wheel', event => {
+  if (!section.hidden || event.deltaY <= 0 || event.ctrlKey) return;
+  event.preventDefault();
+  openSky();
+}, { passive: false });
+
+let startY;
+intro.addEventListener('touchstart', event => {
+  startY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
+}, { passive: true });
+intro.addEventListener('touchend', event => {
+  if (startY !== undefined && startY - event.changedTouches[0].clientY > 40) openSky();
+  startY = undefined;
+}, { passive: true });
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.key !== 'ArrowUp' || event.repeat ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-      event.target.closest('input, button, select, textarea, [contenteditable]') ||
-      intro.getBoundingClientRect().bottom <= 0) return;
-  event.preventDefault();
-  enterSkills();
+  if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey ||
+      event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
+  const bounds = stage.getBoundingClientRect();
+  if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+  if (section.hidden && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+    event.preventDefault();
+    openSky();
+  } else if (!section.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    const destination = current + (event.key === 'ArrowLeft' ? -1 : 1);
+    if (destination < 0 || destination >= trees.length) return;
+    event.preventDefault();
+    selectTree(destination);
+    heading.focus({ preventScroll: true });
+  }
 });
 
 document.querySelector('[data-enter-skills]').addEventListener('click', event => {
-  if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-    event.preventDefault();
-    enterSkills();
-  }
+  event.preventDefault();
+  openSky();
 });
-
-const entryObserver = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) {
-    explorer.classList.add('skill-enter');
-    entryObserver.disconnect();
-  }
-}, { threshold: 0.12 });
-entryObserver.observe(explorer);
+document.querySelector('[data-return]').addEventListener('click', event => {
+  event.preventDefault();
+  section.hidden = true;
+  intro.hidden = false;
+  current = -1;
+  stage.removeAttribute('data-view');
+  stage.removeAttribute('data-arrival');
+  section.removeAttribute('data-entering');
+  history.replaceState(null, '', location.pathname + location.search);
+  document.querySelector('[data-enter-skills]').focus({ preventScroll: true });
+  intro.scrollIntoView({ behavior: 'instant' });
+});
+if (location.hash === '#stack') openSky();

@@ -13,29 +13,30 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap masthead">
-    <a class="brand" href="#main" aria-label="Shane Sarkhot, home">SS<span>.</span></a>
-    <nav aria-label="Portfolio"><a href="#stack">Skill trees</a><a href="#career">Experience</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
-  </header>
-  <main id="main" class="wrap">
-    <section class="hero" id="intro" aria-labelledby="intro-title">
-      <div class="intro">
-        <p class="eyebrow">Web developer · Durban, South Africa</p>
-        <h1 id="intro-title">Shane Sarkhot<span>.</span></h1>
-        <p class="lead">I build responsive websites, extend WordPress with custom functionality, and keep production sites running.</p>
-        <a class="primary" href="#stack" data-enter-skills>Explore skill trees</a>
-        <p class="entry-hint">Scroll or press <kbd>↑</kbd> to enter</p>
-      </div>
-    </section>
-    <section class="skill-section" id="stack" aria-labelledby="stack-title">
-      <header class="skill-heading">
-        <p class="eyebrow">Technical expertise</p>
-        <h2 id="stack-title" tabindex="-1">Skill constellations</h2>
-        <p>Choose a skill, then hover, focus or tap a star to see an example.</p>
-      </header>
-      <noscript><p>HTML, CSS, JavaScript, PHP, SQL, WordPress, web operations and analytics. See the experience section and LinkedIn for examples.</p></noscript>
-      <div id="skill-explorer" hidden>
-        <div id="skill-select" class="skill-select" role="group" aria-label="Skill trees"></div>
+  <main id="main">
+    <div id="presentation" class="presentation">
+      <div class="sky" aria-hidden="true"><div class="sky-layer"></div><div class="sky-layer"></div></div>
+      <section class="landing" id="intro" aria-labelledby="intro-title">
+        <div>
+          <h1 id="intro-title">Shane Sarkhot</h1>
+          <p>Web Developer</p>
+        </div>
+        <a class="continue" href="#stack" data-enter-skills>
+          Scroll to continue
+          <span aria-hidden="true">⌃</span>
+        </a>
+      </section>
+      <noscript><p class="wrap">Explore my work in the <a href="#career">written CV</a>.</p></noscript>
+      <section id="stack" class="skill-scene" aria-labelledby="stack-title" hidden>
+        <header class="scene-bar">
+          <a href="#intro" data-return>Return to the beginning</a>
+          <a href="#career">Read the CV</a>
+        </header>
+        <header class="skill-heading">
+          <p id="chapter" class="eyebrow"></p>
+          <h2 id="stack-title" tabindex="-1"></h2>
+          <p>Rest a moment, traveller. Choose a star to uncover the work behind it.</p>
+        </header>
         <div class="skill-layout">
           <div id="star-map" class="star-map" role="group" aria-label="Skill examples">
             <canvas aria-hidden="true"></canvas>
@@ -48,9 +49,15 @@
             <a href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">Project history on LinkedIn</a>
           </article>
         </div>
-      </div>
-    </section>
-    <section id="career" class="career split" aria-labelledby="career-title">
+        <footer class="scene-controls" aria-label="Constellation navigation">
+          <button id="prev-tree" type="button">Previous sky</button>
+          <div id="skill-select" class="skill-select" role="group" aria-label="Choose a skill tree"></div>
+          <button id="next-tree" type="button">Next sky</button>
+        </footer>
+      </section>
+    </div>
+    <div class="wrap written-cv">
+    <section id="career" class="career split" aria-labelledby="career-title" tabindex="-1">
       <div><p class="eyebrow">Career timeline</p><h2 id="career-title">Experience</h2><p>Development, coaching and volunteer work.</p></div>
       <div class="timeline">
         <details open><summary><span class="date">Nov 2020 – Present</span><strong>Web Developer (WordPress)</strong><span class="org">Immedia Ecosystem · Umhlanga</span></summary>
@@ -100,6 +107,7 @@
       <div class="actions"><a id="email" class="primary" href="mailto:smsarkhot23@gmail.com">Email Shane</a><a class="secondary" href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">LinkedIn</a><button type="button" id="copy" class="secondary" hidden>Copy email</button></div>
       <p id="status" role="status"></p>
     </section>
+    </div>
   </main>
   <footer class="wrap"><span>Shane Sarkhot</span><a href="#main">Back to top</a></footer>
 </body>

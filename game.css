@@ -210,7 +210,7 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 .character-menu a:nth-child(2) { left: 10.9%; top: 51.4%; }
 .character-menu a:nth-child(3) { left: 88.5%; top: 51.4%; }
 .character-menu a:nth-child(4) { left: 50%; top: 91.4%; }
-.experience-bar span { width: 50%; }
+.experience-bar span { width: 100%; }
 .scene-controls { justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
 .return-control { color: var(--accent); padding: .6rem .8rem; border: 1px solid var(--line); }
 .skill-instructions { font-size: .85rem; opacity: .75; }

@@ -1,5 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 
+import { makeAtlas } from './atlas.js';
+
+let atlas;
 const stage = document.querySelector('#presentation');
 const canvas = document.querySelector('#world-canvas');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,14 +20,14 @@ const rand = () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 };
-const skyPalette = ['#547da1', '#605599', '#2b8e87', '#568464', '#4776aa', '#a15d63', '#8d724e'];
+const skyPalette = ['#547da1', '#605599', '#2b8e87', '#568464', '#4776aa', '#a15d63', '#8d724e','#537fb3'];
 const skyColor = new THREE.Color(skyPalette[0]);
 const skyUniform = {
   time: { value: 0 }, cloudColor: { value: skyColor },
   panorama: { value: null }, panoramaReady: { value: 0 }, elevation: { value: 0 },
   nebula: { value: null }, nebulaReady: { value: 0 }, region: { value: .2 },
 };
-const skyRegions = [.19, .72, .32, .27, .48, .88, .57];
+const skyRegions = [.19, .72, .32, .27, .48, .88, .57, .36];
 const limit = navigator.hardwareConcurrency > 4 ? 1300 : 630;
 
 function height(x, z) {
@@ -176,6 +179,7 @@ function paint(time) {
   camera.rotation.set(cameraState.pitch, cameraState.yaw + zoomTilt, 0);
   flakes.position.set(motion.matches ? 0 : Math.sin(time * .0003) * 3, motion.matches ? 0 : -time % 22000 * .0002, 0);
   renderer.render(scene, camera);
+  atlas?.render(time);
 }
 
 function loop(time) {
@@ -198,6 +202,7 @@ try {
   const moon = new THREE.DirectionalLight('#c7dbff', 2.0);
   moon.position.set(-16, 22, -13);
   scene.add(moon);
+  atlas = makeAtlas(renderer, stage, canvas, motion, () => paint(performance.now()));
   makeTerrain();
   makeSky();
   flakes = makeDrift();
@@ -226,6 +231,7 @@ try {
 
 window.portfolioWorld = {
   get ready() { return rendererReady && enabled && Boolean(window.gsap); },
+  get atlas() { return atlas; },
   setEnabled(value) {
     enabled = value;
     stage.classList.toggle('world-ready', enabled && rendererReady);
@@ -238,7 +244,7 @@ window.portfolioWorld = {
   travel(isSky, duration, onComplete) {
     window.gsap.killTweensOf(cameraState);
     window.gsap.to(cameraState, {
-      pitch: isSky ? 1.21 : .105, travel: isSky ? 7 : 0, duration,
+      yaw: isSky ? (Number(stage.dataset.tree) || 0)*.19 : 0, pitch: isSky ? 1.21 : .105, travel: isSky ? 7 : 0, duration,
       ease: 'power3.inOut', onUpdate: () => paint(performance.now()), onComplete,
     });
   },
@@ -251,7 +257,9 @@ window.portfolioWorld = {
     });
     else skyColor.copy(color);
     skyUniform.region.value = skyRegions[index] || skyRegions[0];
-    zoomTilt = motion.matches ? 0 : (index - 3) * .035;
+    window.gsap?.to(cameraState, {yaw:index*.19, duration:motion.matches ? 0 : 1, overwrite:'auto', onUpdate:() => paint(performance.now())});
   },
 };
 if (stage.dataset.view === 'sky' && window.portfolioWorld.ready) window.portfolioWorld.travel(true, 0);
+
+document.dispatchEvent(new Event('world-initialized'));

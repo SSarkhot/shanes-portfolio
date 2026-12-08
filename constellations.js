@@ -96,16 +96,6 @@ const additionalStars = [
     [66, 55, 'Google Analytics use case', 'Track a key action', 'A key event can measure actions such as a form submission or a click on a contact link.'],
   ],
 ];
-const links = [
-  [[0,3],[3,1],[1,2],[2,4],[4,0],[3,4]],
-  [[0,3],[3,1],[1,4],[4,2],[0,4]],
-  [[0,3],[3,1],[1,4],[4,2],[0,4]],
-  [[0,3],[3,1],[1,4],[4,2],[2,0]],
-  [[0,3],[3,2],[2,4],[4,1],[1,0],[3,4]],
-  [[0,1],[1,3],[1,4],[4,2],[2,0]],
-  [[0,3],[3,1],[1,4],[4,2],[0,2]],
-];
-
 const frontendStars = [
   [31, 67, 'CSS styling', 'I use CSS to establish hierarchy and adapt colour, spacing, and presentation to the design.', ['CreditControl', 'African Conservation Development Group', 'GreatBingo']],
   [45, 22, 'HTML structure', 'Organise content into headings, sections, and links so the page is easier to navigate and maintain.', ['This portfolio']],
@@ -144,39 +134,34 @@ const expandedStars = [
 ];
 
 function skillStars(index) {
+  if (index === 7) return recovery;
   return index === 0 ? frontendStars : [...trees[index].stars, ...additionalStars[index], ...expandedStars[index]];
 }
 
-const frontendLinks = [[0,5],[5,6],[6,7],[7,8],[8,0],[5,4],[4,3],[3,2],[2,1],[1,5],[3,9],[9,10],[10,11],[11,4],[8,11]];
-const emblems = [
-  null,
-  ['#caa9ff', [[[24,35],[47,23],[78,37],[67,46],[66,58],[77,70],[23,70],[38,56],[38,46],[24,35]], [[39,48],[65,48]], [[31,77],[69,77]]]],
-  ['#72f0df', [[[17,51],[32,32],[50,26],[68,32],[83,51],[67,70],[50,76],[33,70],[17,51]], [[50,35],[61,51],[50,67],[39,51],[50,35]], [[12,51],[18,51]], [[82,51],[88,51]]]],
-  ['#9be2be', [[[27,35],[50,24],[73,35],[73,67],[50,78],[27,67],[27,35],[50,46],[73,35]], [[27,51],[50,62],[73,51]], [[50,46],[50,78]]]],
-  ['#93c8ff', [[[21,28],[36,24],[50,34],[64,24],[79,28],[79,69],[64,64],[50,76],[36,64],[21,69],[21,28]], [[50,34],[50,76]], [[28,39],[36,36],[43,41]], [[57,41],[64,36],[72,39]]]],
-  ['#ffb7a0', [[[30,75],[42,69],[45,38],[55,38],[58,69],[70,75],[30,75]], [[34,39],[41,33],[50,27],[59,33],[66,39]], [[24,37],[29,32]], [[71,32],[77,37]], [[50,17],[50,23]]]],
-  ['#f6d598', [[[21,67],[21,36],[30,27],[69,27],[79,37],[79,67],[70,76],[30,76],[21,67]], [[31,62],[43,55],[53,59],[68,39]], [[31,49],[31,66],[69,66]]]],
-];
-
-function drawEmblem(context, index, width, height) {
-  if (!emblems[index]) return;
-  const [color, strokes] = emblems[index];
-  context.save();
-  context.strokeStyle = color;
-  context.shadowColor = color;
-  context.shadowBlur = 12;
-  context.globalAlpha = .42;
-  context.lineWidth = 1.5;
-  context.lineJoin = 'round';
-  context.beginPath();
-  for (const stroke of strokes) {
-    stroke.forEach(([x, y], point) => {
-      if (point === 0) context.moveTo(x * width / 100, y * height / 100);
-      else context.lineTo(x * width / 100, y * height / 100);
-    });
-  }
-  context.stroke();
-  context.restore();
+const ids = ['frontend','backend','design','database','cms','shield','analytics','sword'];
+const names = ['Frontend Development','Backend Development','UX/UI Design','Database Management','Content Management Systems','Web Security Hardening','Analytics and Advertising','Web Malware Cleanup'];
+const recovery = [
+  ['Incident triage','Record affected URLs, timestamps and symptoms to establish the scope of an incident.'],
+  ['Isolate the site','Place the affected installation in maintenance mode while preserving evidence.'],
+  ['Preserve a snapshot','Keep an isolated copy of affected files and logs for investigation.'],
+  ['Review integrity','Compare core files with a trusted release to identify unexpected changes.'],
+  ['Inspect accounts','Review administrative users and remove unauthorised access.'],
+  ['Restore trusted files','Replace affected components from a verified clean source.'],
+  ['Rotate credentials','Renew affected passwords and service credentials after containment.'],
+  ['Verify recovery','Test the restored site and monitor logs for recurring indicators.'],
+].map(([title,description]) => [0,0,'Recovery workflow example',title,description,[]]);
+trees.push({name:'Malware cleanup', stars: recovery});
+trees[5].name = 'Security';
+skies.push(['#365b77','34% 56%','hue-rotate(-18deg) brightness(.85)']);
+const layouts = ids.map(id => ({id,...constellationLayouts[id]}));
+let focusedStar;
+let atlasInitialized = false;
+function initAtlas() {
+  const atlas = window.portfolioWorld?.atlas;
+  if (!atlas || atlasInitialized) return;
+  atlas.build(layouts);
+  atlasInitialized = true;
+  if (current >= 0) atlas.move(current,focusedStar,true);
 }
 
 const projectRoutes = {
@@ -193,7 +178,7 @@ const map = document.querySelector('#star-map');
 const canvas = map.querySelector('canvas');
 const nodes = document.querySelector('#star-nodes');
 let pinnedPreview = false;
-map.addEventListener('pointerleave', () => { pinnedPreview = false; });
+
 const project = document.querySelector('#preview-project');
 const title = document.querySelector('#preview-title');
 const projectList = document.querySelector('#preview-project-links');
@@ -229,9 +214,9 @@ function drawMap() {
     context.fillStyle = index % 9 === 0 ? '#f8dfadab' : '#fff9e55c';
     context.fillRect(x, y, index % 9 === 0 ? 1.8 : 1, index % 9 === 0 ? 1.8 : 1);
   }
-  drawEmblem(context, current, width, height);
-  const stars = skillStars(current);
-  const paths = current === 0 ? frontendLinks : [...links[current], [0,5], [3,6], [2,7]];
+
+  const stars = layouts[current].points.map(([x,y]) => [x*100,(1-y)*100]);
+  const paths = layouts[current].edges;
   context.beginPath();
   paths.forEach(([from, to]) => {
     const [x, y] = stars[from];
@@ -267,7 +252,11 @@ function showStar(button, [, , projectName, exampleTitle, description, relatedPr
 
 function selectTree(index) {
   if (current === index) return;
+  const initial = current < 0;
   current = index;
+  focusedStar = undefined;
+  stage.dataset.tree = index;
+  document.querySelector("#celestial-symbol").src = "celestial/"+ids[index]+".svg";
   pinnedPreview = false;
   map.toggleAttribute('data-frontend', index === 0);
   window.portfolioWorld?.constellation(index);
@@ -283,7 +272,7 @@ function selectTree(index) {
   visibleLayer = 1 - visibleLayer;
 
   chapter.textContent = 'Constellation ' + (index + 1) + ' of ' + trees.length;
-  heading.textContent = tree.name;
+  heading.textContent = names[index];
   previous.disabled = index === 0;
   next.textContent = index === trees.length - 1 ? 'Read the CV' : 'Next sky';
   [...selector.children].forEach((button, item) => {
@@ -292,12 +281,15 @@ function selectTree(index) {
   nodes.replaceChildren();
   const stars = skillStars(index);
   stars.forEach((example, item) => {
-    const [x, y, projectName, exampleTitle, description] = example;
+    const [, , projectName, exampleTitle, description] = example;
+    const [nx,ny] = layouts[index].points[item];
+    const x=nx*100, y=(1-ny)*100;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'star';
     button.style.setProperty('--x', x + '%');
     button.style.setProperty('--y', y + '%');
+    button.dataset.label = exampleTitle;
     button.setAttribute('aria-label', exampleTitle + ', ' + projectName);
     const accessibleDetail = document.createElement('span');
     accessibleDetail.id = 'star-example-' + item;
@@ -308,13 +300,18 @@ function selectTree(index) {
     button.addEventListener('pointerenter', () => {
       if (!pinnedPreview) preview();
     });
-    button.addEventListener('focus', preview);
+    button.addEventListener('focus', () => { if (!pinnedPreview) preview(); });
     button.addEventListener('click', () => {
       pinnedPreview = true;
+      focusedStar = item;
+      window.portfolioWorld?.atlas?.move(current,item);
+      map.dataset.focused = '';
       preview();
     });
     nodes.append(button, accessibleDetail);
   });
+  delete map.dataset.focused;
+  window.portfolioWorld?.atlas?.move(index,undefined,initial);
   showStar(nodes.firstElementChild, stars[0]);
   map.classList.remove('tree-change');
   void map.offsetWidth;
@@ -349,7 +346,7 @@ function cameraTransition(toSky, animate) {
     destination.hidden = false;
     destination.inert = transitioning;
     stage.dataset.view = toSky ? 'sky' : 'pass';
-    if (toSky) drawMap();
+    if (toSky) { drawMap(); window.portfolioWorld?.atlas?.move(current,focusedStar,true); }
   };
   const complete = () => {
     transitioning = false;
@@ -422,6 +419,32 @@ trees.forEach((tree, index) => {
   button.addEventListener('click', () => selectTree(index));
   selector.append(button);
 });
+let drag;
+let suppressClick = false;
+map.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  suppressClick = false;
+  drag = { id:event.pointerId, x:event.clientX, y:event.clientY };
+});
+map.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId || Math.abs(event.clientX-drag.x)<16) return;
+  if (Math.abs(event.clientY-drag.y)>Math.abs(event.clientX-drag.x)) return;
+  map.setPointerCapture(event.pointerId);
+});
+map.addEventListener('pointercancel', () => { drag = undefined; });
+window.addEventListener('pointerup', event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
+  drag=undefined;
+  if (Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.2) return;
+  suppressClick=true;
+  selectTree((current + (dx<0?1:-1) + trees.length)%trees.length);
+});
+map.addEventListener('click',event=>{
+  if (suppressClick) { event.stopImmediatePropagation(); suppressClick=false; }
+},true);
+document.addEventListener('world-initialized',initAtlas);
+initAtlas();
 new ResizeObserver(drawMap).observe(map);
 
 previous.addEventListener('click', () => {
@@ -459,7 +482,12 @@ document.addEventListener('keydown', event => {
   if (document.querySelector('#game-settings').open) return;
   if (event.key === 'Escape' && (stage.hidden || !section.hidden)) {
     event.preventDefault();
-    openPass();
+    if (!stage.hidden && !section.hidden && focusedStar !== undefined) {
+      focusedStar = undefined;
+      pinnedPreview = false;
+      delete map.dataset.focused;
+      window.portfolioWorld?.atlas?.move(current);
+    } else openPass();
     document.dispatchEvent(new Event('portfolio-key-navigation'));
     return;
   }

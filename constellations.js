@@ -106,6 +106,49 @@ const links = [
   [[0,3],[3,1],[1,4],[4,2],[0,2]],
 ];
 
+const frontendStars = [
+  [31, 67, 'CSS styling', 'I use CSS to establish hierarchy and adapt colour, spacing, and presentation to the design.', ['CreditControl', 'African Conservation Development Group', 'GreatBingo']],
+  [45, 22, 'HTML structure', 'Organise content into headings, sections, and links so the page is easier to navigate and maintain.', ['This portfolio']],
+  [58, 26, 'Responsive layout', 'Reflow content and spacing for narrow screens while preserving the page’s reading order.', ['CreditControl', 'Weather Plugin', 'This portfolio']],
+  [61, 44, 'CSS animations', 'Use motion to draw attention to a change in state, such as a weather update or an active star.', ['Weather Plugin', 'This portfolio']],
+  [50, 53, 'JavaScript events', 'Handle pointer and keyboard input so visitors can explore previews without leaving the scene.', ['This portfolio']],
+  [34, 50, 'Reusable components', 'Build repeatable sections so layout and content can evolve without redesigning each page.', ['Pal.community', 'GreatBingo']],
+  [20, 57, 'AJAX refresh', 'Refresh the weather reading in place so the visitor can keep their place on the page.', ['Weather Plugin']],
+  [20, 79, 'Dynamic presentation', 'Update the visual state when the data changes, such as showing backgrounds and icons for the current weather.', ['Weather Plugin']],
+  [38, 84, 'Container queries', 'Change the number of columns based on the width of a component’s container.', ['This portfolio']],
+  [69, 57, 'Keyboard access', 'Use focusable controls and visible focus styles so keyboard users can reach the same details.', ['This portfolio']],
+  [81, 69, 'Touch interaction', 'Make controls tappable and preserve an on-screen preview when a visitor selects a star.', ['This portfolio']],
+  [66, 85, 'Reduced motion', 'Respect the visitor’s motion preference when playing the camera transition and other effects.', ['This portfolio']],
+].map(([x, y, skill, description, projects]) => [x, y, 'Frontend skill', skill, description, projects]);
+
+const expandedStars = [
+  [],
+  [[25, 74, 'Weather Plugin', 'HTTP requests', 'Connect an application to an external weather service and make the result available to the site.'],
+   [51, 43, 'Weather Plugin', 'PHP configuration', 'Expose plugin configuration through WordPress settings.'],
+   [79, 65, 'Immedia Ecosystem', 'Maintaining custom functionality', 'Keep existing backend behaviour working while updating legacy WordPress installations.']],
+  [[21, 30, 'Pal.community', 'Storefront layout', 'Assemble the storefront from repeatable sections that support the site’s commercial needs.'],
+   [58, 51, 'This portfolio', 'Information hierarchy', 'Give the active skill a clear heading and put the project explanation next to the interactive stars.'],
+   [74, 37, 'This portfolio', 'Accessible controls', 'Use labelled buttons, visible focus indicators, and a keyboard-operable settings panel.']],
+  [[18, 46, 'SQL use case', 'Read-only diagnostics', 'Inspect counts and recent records with read-only queries during a content audit.'],
+   [47, 64, 'SQL use case', 'Compare grouped records', 'Group by content type and status to inspect how records are distributed.'],
+   [77, 29, 'SQL use case', 'Find missing relationships', 'Compare related tables to flag records whose expected counterpart is missing.']],
+  [[19, 60, 'Weather Plugin', 'WordPress Plugin API', 'Register the plugin’s front-facing features inside WordPress.'],
+   [54, 33, 'Pal.community', 'WooCommerce configuration', 'Configure store functionality to support the site’s commercial requirements.'],
+   [80, 70, 'DUT', 'Content maintenance', 'Manage content updates across multiple institutional websites.']],
+  [[25, 35, 'Immedia Ecosystem', 'Incident diagnosis', 'Investigate production issues using server logs and process monitoring.'],
+   [49, 76, 'Web operations use case', 'Backup verification', 'Test a restoration against a controlled copy before relying on backups for recovery.'],
+   [74, 26, 'Immedia Ecosystem', 'Server hardening', 'Reduce the chance of unauthorised access while maintaining WordPress installations.']],
+  [[21, 72, 'Google Analytics use case', 'Landing-page analysis', 'Review the pages visitors enter on and compare engagement across entry points.'],
+   [52, 23, 'Google AdSense use case', 'Compare placements', 'Compare impressions and earnings across ad placements.'],
+   [81, 72, 'Google Ad Manager use case', 'Monitor ad delivery', 'Use ad delivery reports to review performance by inventory unit.']],
+];
+
+function skillStars(index) {
+  return index === 0 ? frontendStars : [...trees[index].stars, ...additionalStars[index], ...expandedStars[index]];
+}
+
+const frontendLinks = [[0,5],[5,6],[6,7],[7,8],[8,0],[5,4],[4,3],[3,2],[2,1],[1,5],[3,9],[9,10],[10,11],[11,4],[8,11]];
+
 const projectRoutes = {
   'Weather Plugin': '#weather', 'DUT': '#dut', 'Pal.community': '#pal',
   'African Conservation Development Group': '#acdg', CreditControl: '#creditcontrol',
@@ -121,7 +164,7 @@ const canvas = map.querySelector('canvas');
 const nodes = document.querySelector('#star-nodes');
 const project = document.querySelector('#preview-project');
 const title = document.querySelector('#preview-title');
-const projectLink = document.querySelector('#preview-link');
+const projectList = document.querySelector('#preview-project-links');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const journalRoutes = new Set(['#career', '#projects', '#profile', '#education', '#journey', '#demo', '#contact', ...Object.values(projectRoutes)]);
 let transitioning = false;
@@ -154,9 +197,10 @@ function drawMap() {
     context.fillStyle = index % 9 === 0 ? '#f8dfadab' : '#fff9e55c';
     context.fillRect(x, y, index % 9 === 0 ? 1.8 : 1, index % 9 === 0 ? 1.8 : 1);
   }
-  const stars = [...trees[current].stars, ...additionalStars[current]];
+  const stars = skillStars(current);
+  const paths = current === 0 ? frontendLinks : [...links[current], [0,5], [3,6], [2,7]];
   context.beginPath();
-  links[current].forEach(([from, to]) => {
+  paths.forEach(([from, to]) => {
     const [x, y] = stars[from];
     const [endX, endY] = stars[to];
     context.moveTo(x / 100 * width, y / 100 * height);
@@ -169,19 +213,29 @@ function drawMap() {
   context.stroke();
 }
 
-function showStar(button, [, , projectName, exampleTitle, description]) {
+function showStar(button, [, , projectName, exampleTitle, description, relatedProjects = [projectName]]) {
   nodes.querySelector('[data-active]')?.removeAttribute('data-active');
   button.setAttribute('data-active', '');
   project.textContent = projectName;
   title.textContent = exampleTitle;
   detail.textContent = description;
-  projectLink.hidden = !projectRoutes[projectName];
-  if (!projectLink.hidden) projectLink.href = projectRoutes[projectName];
+  projectList.replaceChildren();
+  relatedProjects.filter(name => Object.hasOwn(projectRoutes, name)).forEach(name => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = projectRoutes[name];
+    link.dataset.journal = '';
+    link.textContent = name;
+    item.append(link);
+    projectList.append(item);
+  });
+  projectList.hidden = !projectList.childElementCount;
 }
 
 function selectTree(index) {
   if (current === index) return;
   current = index;
+  map.toggleAttribute('data-frontend', index === 0);
   window.portfolioWorld?.constellation(index);
   const tree = trees[index];
   const [color, position, filter] = skies[index];
@@ -202,7 +256,7 @@ function selectTree(index) {
     button.setAttribute('aria-pressed', String(item === index));
   });
   nodes.replaceChildren();
-  const stars = [...tree.stars, ...additionalStars[index]];
+  const stars = skillStars(index);
   stars.forEach((example, item) => {
     const [x, y, projectName, exampleTitle, description] = example;
     const button = document.createElement('button');
@@ -367,6 +421,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && (stage.hidden || !section.hidden)) {
     event.preventDefault();
     openPass();
+    document.dispatchEvent(new Event('portfolio-key-navigation'));
     return;
   }
   const bounds = stage.getBoundingClientRect();
@@ -374,12 +429,14 @@ document.addEventListener('keydown', event => {
   if (section.hidden && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
     event.preventDefault();
     openSky();
+    document.dispatchEvent(new Event('portfolio-key-navigation'));
   } else if (!section.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
     const destination = current + (event.key === 'ArrowLeft' ? -1 : 1);
     if (transitioning || destination < 0 || destination >= trees.length) return;
     event.preventDefault();
     selectTree(destination);
     heading.focus({ preventScroll: true });
+    document.dispatchEvent(new Event('portfolio-key-navigation'));
   }
 });
 

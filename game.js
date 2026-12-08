@@ -38,7 +38,7 @@ ambientToggle.addEventListener('change', () => {
       audioStatus.textContent = 'Audio could not play. Turn it on to retry.';
     };
     ambience = new Howl({ src: ['ambience.wav'], loop: true, volume: getVolume(), onloaderror: fail, onplayerror: fail });
-    chime = new Howl({ src: ['selection.wav'], volume: getVolume() * .45 });
+    chime = new Howl({ src: ['selection.wav?v=skills3'], format: ['wav'], volume: getVolume() * .45 });
   }
   ambience.play();
   audioStatus.textContent = 'Sound on';
@@ -49,4 +49,7 @@ volume.addEventListener('input', () => {
 });
 document.querySelector('#presentation').addEventListener('click', event => {
   if (ambientToggle.checked && event.target.closest('button, a')) chime?.play();
+});
+document.addEventListener('portfolio-key-navigation', () => {
+  if (ambientToggle.checked) chime?.play();
 });

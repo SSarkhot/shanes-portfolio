@@ -37,7 +37,7 @@ ambientToggle.addEventListener('change', () => {
       ambientToggle.checked = false;
       audioStatus.textContent = 'Audio could not play. Turn it on to retry.';
     };
-    ambience = new Howl({ src: ['ambience.wav'], loop: true, volume: getVolume(), onloaderror: fail, onplayerror: fail });
+    ambience = new Howl({ src: ['Secunda.mp3'], loop: true, volume: getVolume(), onloaderror: fail, onplayerror: fail });
     chime = new Howl({ src: ['selection.wav?v=skills3'], format: ['wav'], volume: getVolume() * .45 });
   }
   ambience.play();

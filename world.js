@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import { makeAtlas } from './atlas.js';
-import { makeLandscape } from './landscape.js?v=webp1';
+import { makeAtlas } from './atlas.js?v=viewport1';
+import { makeLandscape } from './landscape.js?v=sky-travel1';
 
 const stage=document.querySelector('#presentation');
 const canvas=document.querySelector('#world-canvas');
@@ -9,7 +9,7 @@ const camera=new THREE.PerspectiveCamera(50,1,.1,400);
 const scene=new THREE.Scene();
 const pose={pitch:0,dolly:0};
 const pointer={x:0,y:0};
-const palette=['#547da1','#605599','#2b8e87','#568464','#4776aa','#a15d63','#8d724e','#537fb3'];
+const palette=['#bd783e','#8c68cb','#31bba7','#65a866','#508bda','#cd5964','#d3ad55','#659db8'];
 let enabled=!document.body.hasAttribute('data-static-world');
 let renderer,landscape,atlas;
 let ready=false,frame=0,elapsed=0,last=0;
@@ -115,14 +115,32 @@ window.portfolioWorld={
     if(value) {travel(stage.hasAttribute('data-pitch'),0);resize();wake();}
   },
   travel,
-  constellation(index) {
-    if(!landscape) return;
-    const color=new THREE.Color(palette[index]||palette[0]);
-    window.gsap?.to(landscape.tint.value,{
-      r:color.r,g:color.g,b:color.b,duration:motion.matches?0:1,overwrite:true,
-      onUpdate:()=>paint(performance.now())
+  constellation(index, immediately = false) {
+    if (!landscape) return;
+    const color = new THREE.Color(palette[index]);
+    const rotation = landscape.heavens.rotation;
+    const target = -index * Math.PI / 4;
+    const delta = target - rotation.y;
+    const angle = rotation.y + Math.atan2(Math.sin(delta), Math.cos(delta));
+    const duration = immediately || motion.matches ? 0 : 1.05;
+
+    if (!window.gsap || !duration) {
+      window.gsap?.killTweensOf(rotation);
+      window.gsap?.killTweensOf(landscape.tint.value);
+      rotation.y = angle;
+      landscape.tint.value.copy(color);
+      paint(performance.now());
+      return;
+    }
+
+    window.gsap.to(rotation, { y: angle, duration, ease: 'power3.inOut', overwrite: true });
+    window.gsap.to(landscape.tint.value, {
+      r: color.r, g: color.g, b: color.b, duration, ease: 'power3.inOut', overwrite: true,
     });
   }
 };
-if(stage.dataset.view==='sky') travel(true,0);
+if (stage.dataset.view === 'sky') {
+  window.portfolioWorld.constellation(Number(stage.dataset.tree) || 0, true);
+  travel(true, 0);
+}
 document.dispatchEvent(new Event('world-initialized'));

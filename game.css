@@ -81,7 +81,14 @@
 .scene-actions, .journal-nav { display: flex; gap: .6rem 1.2rem; align-items: center; flex-wrap: wrap; }
 .skill-heading h2 { width: fit-content; max-width: 100%; margin-inline: auto; }
 .skill-instructions { text-align: center; margin: .95rem 0 0; text-shadow: 0 2px 8px #000; }
-.constellation-panel { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+.constellation-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  min-width: 0;
+}
 .constellation-panel .star-map { flex: 1; height: auto; min-height: clamp(15rem, 49vh, 32rem); }
 .constellation-panel .skill-heading { order: 1; padding-top: 0; padding-bottom: .5rem; }
 .constellation-panel .skill-heading h2 {
@@ -105,9 +112,10 @@
   clip-path: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
 }
 .experience-label { color: #dcf9ef; margin-top: .35rem; text-transform: uppercase; font-size: .8rem; letter-spacing: .13em; }
-@media (max-width: 55rem) {
+@media (max-width: 64rem) {
+  .constellation-panel { flex: none; }
   .constellation-panel .star-map { min-height: clamp(15rem, 38vh, 25rem); }
-  .star-preview { margin-top: .6rem; }
+  .star-preview { width: min(100%, 32rem); margin: .6rem auto 0; }
 }
 .star-preview a { display: block; width: fit-content; }
 .star-preview h3, .written-cv h2, .game-settings h2 { font-family: var(--display-font); font-weight: 600; letter-spacing: .025em; }
@@ -223,6 +231,7 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 .aurora { inset: -15% -25% 45%; opacity: .75; }
 @media (max-width: 550px) {
   .landing { padding-top: 3rem; padding-bottom: 5rem; }
+  .skill-instructions { padding-inline: 3rem; }
   .scene-controls { gap: .4rem; }
   .skill-select { order: -1; flex-basis: 100%; }
 }
@@ -232,10 +241,20 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
   filter: blur(10px);
 }
 .mountain-fallback { mask-size: cover; mask-position: center 60%; }
-/* Offset the original two-column skill composition within its side margins. */
-@media (min-width: 55.01rem) {
-  .skill-scene { position: relative; left: 2vw; }
-}/* Supplied aligned layers are rendered in one persistent WebGL environment. */
+@media (width > 64rem) {
+  .star-preview {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    width: min(20rem, 22vw);
+    min-height: 0;
+    max-height: 100%;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+}
+/* Supplied aligned layers are rendered in one persistent WebGL environment. */
 .presentation.world-ready .mountain-fallback,
 .presentation.world-ready .sky,
 .presentation.world-ready .image-atmosphere { visibility: hidden; }

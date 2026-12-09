@@ -794,7 +794,7 @@ function selectTree(index) {
   document.querySelector("#celestial-symbol").src = "celestial/"+ids[index]+".svg";
   pinnedPreview = false;
   map.toggleAttribute('data-frontend', index === 0);
-  window.portfolioWorld?.constellation(index);
+  window.portfolioWorld?.constellation(index, initial);
   const tree = trees[index];
   const [color, position, filter] = skies[index];
   const incoming = layers[1 - visibleLayer];

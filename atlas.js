@@ -62,15 +62,16 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
     if (!groups.length || !stage.matches('.world-ready[data-view="sky"]') || map.offsetWidth===0) return;
     const box = map.getBoundingClientRect(), outer = canvas.getBoundingClientRect();
     if (!box.height || !outer.height) return;
-    camera.aspect = box.width/box.height;
-    const fit = 8.65/Math.min(1,camera.aspect);
+    // Frame the map vertically inside the full renderer. Keep the optical axis
+    // on the canvas midpoint horizontally, independent of the skill HUD.
+    camera.setViewOffset(outer.width, box.height, 0, outer.top - box.top, outer.width, outer.height);
+    const fit = 8.65 / Math.min(1, box.width / box.height);
     const distance = radius-fit+pose.distance;
     camera.rotation.y = pose.angle;
     camera.position.set(-distance*Math.sin(pose.angle)+pose.x*Math.cos(pose.angle),pose.y,-distance*Math.cos(pose.angle)-pose.x*Math.sin(pose.angle));
-    camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     const left=box.left-outer.left, bottom=outer.bottom-box.bottom;
-    renderer.setViewport(left,bottom,box.width,box.height);
+    renderer.setViewport(0, 0, canvas.clientWidth, canvas.clientHeight);
     renderer.setScissor(left,bottom,box.width,box.height);
     renderer.setScissorTest(true);
     renderer.autoClear=false;
@@ -79,12 +80,11 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
     renderer.render(scene,camera);
     renderer.autoClear=true;
     renderer.setScissorTest(false);
-    renderer.setViewport(0,0,canvas.clientWidth,canvas.clientHeight);
     const {group,positions}=groups[active];
     buttons.forEach((button,index)=>{
       projection.copy(positions[index]).applyMatrix4(group.matrixWorld).project(camera);
-      button.style.left=(50+50*projection.x)+'%';
-      button.style.top=(50-50*projection.y)+'%';
+      button.style.left = (projection.x + 1) * outer.width / 2 - left + 'px';
+      button.style.top = (1 - projection.y) * outer.height / 2 + outer.top - box.top + 'px';
     });
   }
   return {build,move,render};

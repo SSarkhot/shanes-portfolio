@@ -21,7 +21,9 @@ const noise = `
 export function makeLandscape(scene, camera, repaint) {
   const loader = new THREE.TextureLoader();
   const time = {value:0};
-  const tint = {value:new THREE.Color('#547da1')};
+  const tint = {value:new THREE.Color('#bd783e')};
+  const heavens = new THREE.Group();
+  scene.add(heavens);
   const planes = [];
   let failed = false;
   let loaded = 0;
@@ -99,13 +101,15 @@ export function makeLandscape(scene, camera, repaint) {
         vec2 p=vec2(.5)+d.xz*.44;
         float cloud=fbm(p*vec2(14.,9.)+vec2(time*.004,0.));
         vec3 art=texture2D(nebula,clamp(p+vec2(sin(time*.003)*.002,0.),.001,.999)).rgb;
-        vec3 color=vec3(.008,.016,.035)+art*.32+tint*pow(cloud,3.)*.38;
+        float luminance=dot(art,vec3(.2126,.7152,.0722));
+        vec3 color=vec3(.006,.011,.024)+art*.09
+          +tint*(luminance*.62+pow(cloud,3.)*.26);
         gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   }));
-  scene.add(dome);
+  heavens.add(dome);
 
   const positions=[], phases=[];
   let seed=91;
@@ -134,7 +138,7 @@ export function makeLandscape(scene, camera, repaint) {
       void main() { float r=length(gl_PointCoord-.5); gl_FragColor=vec4(.8,.91,1.,light*smoothstep(.5,.06,r)); }`
   }));
   stars.renderOrder=1.5;
-  scene.add(stars);
+  heavens.add(stars);
 
   // A soft lunar halo uses the same canvas coordinates as the supplied moon.
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({
@@ -170,5 +174,5 @@ export function makeLandscape(scene, camera, repaint) {
     halo.position.x=planes[1].position.x;
     halo.position.y=planes[1].position.y;
   }
-  return {resize,update,tint,get failed(){return failed;},get loaded(){return loaded === 4;}};
+  return {resize,update,tint,heavens,get failed(){return failed;},get loaded(){return loaded === 4;}};
 }

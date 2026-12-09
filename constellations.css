@@ -37,7 +37,7 @@ body { background: var(--bg); }
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--sky-image, none) var(--sky-position, center) / auto max(100%, 51vw) no-repeat;
+  background: var(--sky-image, none) var(--sky-position, center) / max(225%, 372vh) auto no-repeat;
   filter: var(--sky-filter, none);
   animation: clouds 28s ease-in-out infinite alternate;
 }

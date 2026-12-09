@@ -2,6 +2,7 @@ const settings = document.querySelector('#game-settings');
 const ambientToggle = document.querySelector('#ambient-toggle');
 const volume = document.querySelector('#ambient-volume');
 const graphics = document.querySelector('#graphics-toggle');
+const quality = document.querySelector('#graphics-quality');
 const muteToggle = document.querySelector('#mute-toggle');
 const audioStatus = document.querySelector('#audio-status');
 let ambience;
@@ -21,6 +22,13 @@ graphics.addEventListener('change', () => {
   document.body.toggleAttribute('data-static-world', !graphics.checked);
   window.portfolioWorld?.setEnabled(graphics.checked);
 });
+function applyGraphicsQuality() {
+  window.portfolioWorld?.setQuality(quality.value);
+}
+quality.addEventListener('change', applyGraphicsQuality);
+document.addEventListener('world-initialized', applyGraphicsQuality);
+applyGraphicsQuality();
+
 function startMusic() {
   if (!ambientToggle.checked || !window.Howl || ambience?.playing()) return;
   if (!ambience) {

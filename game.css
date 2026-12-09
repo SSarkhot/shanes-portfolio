@@ -270,3 +270,12 @@ body[data-static-world] .image-atmosphere * { animation-play-state: paused; }
 .mute-toggle:hover { background: #263042; }
 .speaker-muted, .mute-toggle[aria-pressed="true"] .speaker-waves { display: none; }
 .mute-toggle[aria-pressed="true"] .speaker-muted { display: block; }
+
+.skill-heading, .star-preview, #star-nodes { transition: opacity .23s ease; }
+.skill-scene[data-turning] :is(.skill-heading, .star-preview, #star-nodes) { opacity: 0; }
+.skill-scene[data-turning] #star-nodes { pointer-events: none; }
+#constellation-overview { margin-top: .7rem; }
+#graphics-quality { margin-bottom: .7rem; }
+@media (prefers-reduced-motion: reduce) {
+  .skill-heading, .star-preview, #star-nodes { transition: none; }
+}

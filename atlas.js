@@ -13,6 +13,7 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
   let active = 0;
   let buttons = [];
   let tween;
+  let dragAngle = 0;
 
   const glow = document.createElement('canvas');
   glow.width = glow.height = 64;
@@ -40,22 +41,58 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
       group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(paths),new THREE.LineBasicMaterial({color:0xaeeaff,transparent:true,opacity:.92})));
       const nodes = new THREE.Points(new THREE.BufferGeometry().setFromPoints(positions),new THREE.PointsMaterial({map:sprite,size:.66,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
       group.add(nodes);
-      groups.push({group, positions,nodes});
+      const highlight = new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffe0a2,transparent:true,opacity:.96,depthWrite:false}));
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:sprite,blending:THREE.AdditiveBlending,depthWrite:false}));
+      glow.scale.setScalar(1.32);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(3.27,3.29,80),new THREE.MeshBasicMaterial({color:0x9dc5ea,transparent:true,opacity:.22,depthWrite:false}));
+      ring.position.z=-.49;
+      highlight.visible=glow.visible=ring.visible=false;
+      group.add(highlight,glow,ring);
+      groups.push({group,positions,nodes,edges,highlight,glow,ring});
     });
   }
 
-  function move(index, star, immediately) {
-    if (!groups.length) return;
+  function bind(index) {
     active = index;
     buttons = [...map.querySelectorAll('.star')];
-    const point = groups[index].positions[star];
-    const angle = pose.angle + Math.atan2(Math.sin(index*step-pose.angle),Math.cos(index*step-pose.angle));
-    const goal = {angle, distance:point?2.0:0, x:point?point.x*.59:0,y:point?point.y*.59:0};
+    groups.forEach((entry,i) => { entry.ring.visible = i === index; });
+  }
+
+  function move(index, star, immediately, onComplete) {
+    if (!groups.length) return;
+    const entry = groups[index];
+    for (const item of groups) item.highlight.visible = item.glow.visible = false;
+    const point = entry.positions[star];
+    if (point) {
+      const paths = entry.edges.filter(edge => edge.includes(star)).flatMap(edge => edge.map(i => entry.positions[i]));
+      entry.highlight.geometry.dispose();
+      entry.highlight.geometry = new THREE.BufferGeometry().setFromPoints(paths);
+      entry.glow.position.copy(point);
+      entry.highlight.visible = entry.glow.visible = true;
+    }
+    const startAngle = pose.angle + dragAngle;
+    const delta = index * step - startAngle;
+    const angle = startAngle + Math.atan2(Math.sin(delta), Math.cos(delta));
+    const goal = {angle, distance:point?2.6:0, x:point?point.x*.43:0,y:point?point.y*.43:0};
     tween?.kill();
+    pose.angle = startAngle;
+    dragAngle = 0;
     if (motion.matches || immediately || !window.gsap) {
       Object.assign(pose,goal);
       repaint();
-    } else tween = window.gsap.to(pose,{...goal,duration: point ? .8 : 1.05,ease:'power3.inOut',onUpdate:repaint});
+      onComplete?.();
+      return;
+    }
+    const turning = Math.abs(angle - startAngle) > .01;
+    tween = window.gsap.to(pose,{
+      ...goal, duration: turning ? 1.65 : .75, delay: turning && onComplete ? .16 : 0,
+      ease:'power3.inOut', onComplete, onUpdate:repaint
+    });
+  }
+
+  function drag(offset) {
+    dragAngle = motion.matches ? 0 : offset;
+    repaint();
   }
 
   function render(time) {
@@ -64,19 +101,22 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
     if (!box.height || !outer.height) return;
     // Frame the map vertically inside the full renderer. Keep the optical axis
     // on the canvas midpoint horizontally, independent of the skill HUD.
-    camera.setViewOffset(outer.width, box.height, 0, outer.top - box.top, outer.width, outer.height);
     const fit = 8.65 / Math.min(1, box.width / box.height);
-    const distance = radius-fit+pose.distance;
-    camera.rotation.y = pose.angle;
-    camera.position.set(-distance*Math.sin(pose.angle)+pose.x*Math.cos(pose.angle),pose.y,-distance*Math.cos(pose.angle)-pose.x*Math.sin(pose.angle));
+    camera.fov = THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(22))*fit/radius));
+    camera.setViewOffset(outer.width, box.height, 0, outer.top - box.top, outer.width, outer.height);
+    const angle = pose.angle + dragAngle;
+    camera.rotation.y = angle;
+    camera.position.set(-pose.distance*Math.sin(angle)+pose.x*Math.cos(angle),pose.y,-pose.distance*Math.cos(angle)-pose.x*Math.sin(angle));
     camera.updateMatrixWorld();
     const left=box.left-outer.left, bottom=outer.bottom-box.bottom;
     renderer.setViewport(0, 0, canvas.clientWidth, canvas.clientHeight);
-    renderer.setScissor(left,bottom,box.width,box.height);
+    renderer.setScissor(0,bottom,canvas.clientWidth,box.height);
     renderer.setScissorTest(true);
     renderer.autoClear=false;
     renderer.clearDepth();
-    if (!motion.matches) groups[active].nodes.material.size=.66+.04*Math.sin(time*.002);
+    const entry=groups[active];
+    entry.nodes.material.size=.66+.04*Math.sin(time*.002);
+    entry.ring.material.opacity=.18+.065*Math.sin(time*.0013);
     renderer.render(scene,camera);
     renderer.autoClear=true;
     renderer.setScissorTest(false);
@@ -87,6 +127,6 @@ export function makeAtlas(renderer, stage, canvas, motion, repaint) {
       button.style.top = (1 - projection.y) * outer.height / 2 + outer.top - box.top + 'px';
     });
   }
-  return {build,move,render};
+  return {build,bind,move,drag,render,get angle(){return pose.angle+dragAngle;}};
 }
 

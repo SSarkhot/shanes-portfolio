@@ -661,16 +661,6 @@ const trees = [
     ]
   }
 ];
-const skies = [
-  ['#5b3421', '18% 68%', 'sepia(.58) saturate(1.28) brightness(.80)'],
-  ['#423369', '86% 20%', 'hue-rotate(15deg) saturate(1.35) brightness(.72)'],
-  ['#0e585f', '55% 48%', 'hue-rotate(45deg) saturate(1.3) brightness(.85)'],
-  ['#315031', '24% 88%', 'sepia(.35) hue-rotate(65deg) brightness(.75)'],
-  ['#1d4175', '50% 16%', 'hue-rotate(-20deg) saturate(1.45) brightness(.78)'],
-  ['#6b242a', '92% 75%', 'sepia(.55) hue-rotate(-42deg) saturate(1.65) brightness(.72)'],
-  ['#6e4a24', '70% 36%', 'sepia(.76) saturate(1.6) brightness(.87)'],
-];
-
 function skillStars(index) { return index === 7 ? recovery : trees[index].stars; }
 
 const ids = ['frontend','backend','design','database','cms','shield','analytics','sword'];
@@ -687,7 +677,6 @@ const recovery = [
 ].map(([title,description]) => [0,0,'Recovery workflow example',title,description,[]]);
 trees.push({name:'Malware cleanup', stars: recovery});
 trees[5].name = 'Security';
-skies.push(['#365b77','34% 56%','hue-rotate(-18deg) brightness(.85)']);
 const layouts = ids.map(id => ({id,...constellationLayouts[id]}));
 let focusedStar;
 let atlasInitialized = false;
@@ -696,7 +685,7 @@ function initAtlas() {
   if (!atlas || atlasInitialized) return;
   atlas.build(layouts);
   atlasInitialized = true;
-  if (current >= 0) atlas.move(current,focusedStar,true);
+  if (current >= 0) { atlas.bind(current); atlas.move(current,focusedStar,true); }
 }
 
 const projectRoutes = {
@@ -726,13 +715,13 @@ const heading = document.querySelector('#stack-title');
 
 const writtenCV = document.querySelector('#written-cv');
 const cvFooter = document.querySelector('#cv-footer');
+const overview = document.querySelector("#constellation-overview");
+const previewPanel = document.querySelector(".star-preview");
 const previous = document.querySelector('#prev-tree');
 const next = document.querySelector('#next-tree');
 const layers = [...document.querySelectorAll('.sky-layer')];
 let current = -1;
 let visibleLayer = 1;
-const skyImage = new Image();
-skyImage.src = 'sky.webp';
 
 function drawMap() {
   const { clientWidth: width, clientHeight: height } = map;
@@ -785,31 +774,80 @@ function showStar(button, [, , projectName, exampleTitle, description, relatedPr
   projectList.hidden = !projectList.childElementCount;
 }
 
-function selectTree(index) {
-  if (current === index) return;
-  const initial = current < 0;
+// Red, gold, green, turquoise, cyan, blue, violet, and pink.
+const panoramaStops = [.075, .22, .37, .47, .64, .75, .87, .95];
+let turnTarget;
+let queuedTurn;
+
+function finishTurn(index, focusHeading) {
+  renderTree(index);
+  nodes.inert = previewPanel.inert = false;
+  section.removeAttribute('data-turning');
+  turnTarget = undefined;
+  if (focusHeading && !section.hidden) heading.focus({ preventScroll: true });
+}
+
+function settleTurn() {
+  if (turnTarget === undefined) return;
+  const destination = queuedTurn?.index ?? turnTarget;
+  queuedTurn = undefined;
+  finishTurn(destination, false);
+}
+
+function stepTree(direction, focusHeading = false) {
+  const destination = queuedTurn?.index ?? turnTarget ?? current;
+  selectTree(destination + direction, focusHeading);
+}
+
+function selectTree(index, focusHeading = false) {
+  index = (index + trees.length) % trees.length;
+  if (transitioning && current >= 0) return;
+  if (turnTarget !== undefined) {
+    queuedTurn = index === turnTarget ? undefined : { index, focusHeading };
+    return;
+  }
+  if (current === index) {
+    window.portfolioWorld?.atlas?.move(index, focusedStar);
+    return;
+  }
+  const world = window.portfolioWorld;
+  if (current < 0 || !world?.ready || !stage.classList.contains('world-ready') ||
+      reducedMotion.matches || section.hidden) {
+    renderTree(index);
+    if (focusHeading) heading.focus({ preventScroll: true });
+    return;
+  }
+
+  turnTarget = index;
+  section.setAttribute('data-turning', '');
+  nodes.inert = previewPanel.inert = true;
+  world.atlas.move(index, undefined, false, () => {
+    const nextTurn = queuedTurn;
+    queuedTurn = undefined;
+    finishTurn(index, focusHeading && !nextTurn);
+    if (nextTurn) selectTree(nextTurn.index, nextTurn.focusHeading);
+  });
+}
+
+function renderTree(index) {
   current = index;
   focusedStar = undefined;
+  const panoramaCentre = panoramaStops[index];
   stage.dataset.tree = index;
   document.querySelector("#celestial-symbol").src = "celestial/"+ids[index]+".svg";
   pinnedPreview = false;
   map.toggleAttribute('data-frontend', index === 0);
-  window.portfolioWorld?.constellation(index, initial);
   const tree = trees[index];
-  const [color, position, filter] = skies[index];
   const incoming = layers[1 - visibleLayer];
-  incoming.style.setProperty('--cloud', color);
-  incoming.style.setProperty('--sky-image', 'url("sky.webp")');
-  incoming.style.setProperty('--sky-position', position);
-  incoming.style.setProperty('--sky-filter', filter);
+  incoming.style.setProperty('--sky-image', 'url("constellation-panorama.webp")');
+  incoming.style.setProperty('--sky-position', (panoramaCentre * 100) + '% center');
+  incoming.style.setProperty('--sky-filter', 'brightness(.82)');
   incoming.setAttribute('data-visible', '');
   layers[visibleLayer].removeAttribute('data-visible');
   visibleLayer = 1 - visibleLayer;
 
 
   heading.textContent = names[index];
-  previous.disabled = index === 0;
-  next.textContent = index === trees.length - 1 ? 'Read the CV' : 'Next sky';
   [...selector.children].forEach((button, item) => {
     button.setAttribute('aria-pressed', String(item === index));
   });
@@ -841,12 +879,15 @@ function selectTree(index) {
       focusedStar = item;
       window.portfolioWorld?.atlas?.move(current,item);
       map.dataset.focused = '';
+      overview.hidden = false;
       preview();
     });
     nodes.append(button, accessibleDetail);
   });
   delete map.dataset.focused;
-  window.portfolioWorld?.atlas?.move(index,undefined,initial);
+  overview.hidden = true;
+  window.portfolioWorld?.atlas?.bind(index);
+  window.portfolioWorld?.atlas?.move(index,undefined,true);
   showStar(nodes.firstElementChild, stars[0]);
   map.classList.remove('tree-change');
   void map.offsetWidth;
@@ -911,6 +952,7 @@ function openSky(updateHistory = true) {
 
 function openPass(updateHistory = true) {
   if (transitioning) return;
+  settleTurn();
   const fromJournal = stage.hidden;
   setCVVisible(false);
   navigate('#intro', updateHistory);
@@ -923,6 +965,7 @@ function openCV(anchor = '#career', updateHistory = true) {
   if (transitioning) return;
   const target = document.querySelector(anchor);
   if (!target) return;
+  settleTurn();
   setCVVisible(true);
   navigate(anchor, updateHistory);
   if (target.matches('details')) target.open = true;
@@ -957,23 +1000,35 @@ trees.forEach((tree, index) => {
 let drag;
 let suppressClick = false;
 map.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
+  if (turnTarget !== undefined || !event.isPrimary || event.button !== 0) return;
   suppressClick = false;
   drag = { id:event.pointerId, x:event.clientX, y:event.clientY };
 });
 map.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId || Math.abs(event.clientX-drag.x)<16) return;
   if (Math.abs(event.clientY-drag.y)>Math.abs(event.clientX-drag.x)) return;
+  drag.active = true;
   map.setPointerCapture(event.pointerId);
+  window.portfolioWorld?.atlas?.drag(Math.max(-.6, Math.min(.6, (drag.x-event.clientX)/map.clientWidth*1.6)));
 });
-map.addEventListener('pointercancel', () => { drag = undefined; });
+map.addEventListener('pointercancel', event => {
+  if (drag?.id !== event.pointerId) return;
+  const wasDragging = drag.active;
+  drag = undefined;
+  if (wasDragging && turnTarget === undefined) window.portfolioWorld?.atlas?.move(current, focusedStar);
+});
 window.addEventListener('pointerup', event => {
   if (drag?.id !== event.pointerId) return;
-  const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
-  drag=undefined;
-  if (Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.2) return;
+  const { x, y, active } = drag;
+  drag = undefined;
+  if (turnTarget !== undefined) return;
+  const dx = event.clientX - x, dy = event.clientY - y;
+  if (Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.2) {
+    if (active) window.portfolioWorld?.atlas?.move(current, focusedStar);
+    return;
+  }
   suppressClick=true;
-  selectTree((current + (dx<0?1:-1) + trees.length)%trees.length);
+  stepTree(dx < 0 ? 1 : -1);
 });
 map.addEventListener('click',event=>{
   if (suppressClick) { event.stopImmediatePropagation(); suppressClick=false; }
@@ -982,14 +1037,20 @@ document.addEventListener('world-initialized',initAtlas);
 initAtlas();
 new ResizeObserver(drawMap).observe(map);
 
-previous.addEventListener('click', () => {
-  selectTree(current - 1);
-  if (previous.disabled) heading.focus({ preventScroll: true });
-});
-next.addEventListener('click', () => {
-  if (current === trees.length - 1) openCV();
-  else selectTree(current + 1);
-});
+previous.addEventListener('click', () => stepTree(-1));
+next.addEventListener('click', () => stepTree(1));
+reducedMotion.addEventListener('change', event => { if (event.matches) settleTurn(); });
+
+function resetStarFocus() {
+  const active = nodes.querySelector('.star[data-active]');
+  if (document.activeElement === overview) active?.focus({preventScroll:true});
+  focusedStar = undefined;
+  pinnedPreview = false;
+  delete map.dataset.focused;
+  overview.hidden = true;
+  window.portfolioWorld?.atlas?.move(current);
+}
+overview.addEventListener('click', resetStarFocus);
 
 stage.addEventListener('wheel', event => {
   if (event.ctrlKey || document.querySelector('#game-settings').open) return;
@@ -1017,11 +1078,8 @@ document.addEventListener('keydown', event => {
   if (document.querySelector('#game-settings').open) return;
   if (event.key === 'Escape' && (stage.hidden || !section.hidden)) {
     event.preventDefault();
-    if (!stage.hidden && !section.hidden && focusedStar !== undefined) {
-      focusedStar = undefined;
-      pinnedPreview = false;
-      delete map.dataset.focused;
-      window.portfolioWorld?.atlas?.move(current);
+    if (!stage.hidden && !section.hidden && focusedStar !== undefined && turnTarget === undefined) {
+      resetStarFocus();
     } else openPass();
     document.dispatchEvent(new Event('portfolio-key-navigation'));
     return;
@@ -1033,11 +1091,9 @@ document.addEventListener('keydown', event => {
     openSky();
     document.dispatchEvent(new Event('portfolio-key-navigation'));
   } else if (!section.hidden && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-    const destination = current + (event.key === 'ArrowLeft' ? -1 : 1);
-    if (transitioning || destination < 0 || destination >= trees.length) return;
+    if (transitioning) return;
     event.preventDefault();
-    selectTree(destination);
-    heading.focus({ preventScroll: true });
+    stepTree(event.key === 'ArrowLeft' ? -1 : 1, true);
     document.dispatchEvent(new Event('portfolio-key-navigation'));
   }
 });

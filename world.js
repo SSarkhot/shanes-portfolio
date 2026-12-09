@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import { makeAtlas } from './atlas.js?v=viewport1';
-import { makeLandscape } from './landscape.js?v=sky-travel1';
+import { makeAtlas } from './atlas.js?v=orbit1';
+import { makeLandscape } from './landscape.js?v=orbit1';
 
 const stage=document.querySelector('#presentation');
 const canvas=document.querySelector('#world-canvas');
@@ -9,10 +9,11 @@ const camera=new THREE.PerspectiveCamera(50,1,.1,400);
 const scene=new THREE.Scene();
 const pose={pitch:0,dolly:0};
 const pointer={x:0,y:0};
-const palette=['#bd783e','#8c68cb','#31bba7','#65a866','#508bda','#cd5964','#d3ad55','#659db8'];
 let enabled=!document.body.hasAttribute('data-static-world');
 let renderer,landscape,atlas;
 let ready=false,frame=0,elapsed=0,last=0;
+const smallScreen=matchMedia('(max-width: 48rem)');
+let graphicsQuality='auto';
 
 function paint(now) {
   if(!ready || !enabled || stage.hidden || document.hidden || landscape.failed) return;
@@ -21,13 +22,17 @@ function paint(now) {
   last=now;
   if(!motion.matches) elapsed+=delta;
   camera.position.set(0,0,-pose.dolly);
-  camera.rotation.set(pose.pitch,0,0);
-  landscape.update(elapsed,pointer,motion.matches);
+  const yaw = atlas.angle * THREE.MathUtils.smoothstep(pose.pitch,.48,1.05);
+  camera.rotation.set(pose.pitch,yaw,0,'YXZ');
+  landscape.update(elapsed,pointer,motion.matches,pose.pitch);
   renderer.setViewport(0,0,canvas.clientWidth,canvas.clientHeight);
   renderer.setScissorTest(false);
   renderer.setClearColor('#050d18',1);
   renderer.render(scene,camera);
   atlas.render(motion.matches?0:elapsed*1000);
+}
+function repaint() {
+  if (!frame) paint(performance.now());
 }
 function loop(now) {
   frame=0;
@@ -46,7 +51,12 @@ function resize() {
   if(!width || !height) return;
   camera.aspect=width/height;
   camera.updateProjectionMatrix();
+  const low = graphicsQuality === 'low' || (graphicsQuality === 'auto' && smallScreen.matches);
+  const pixelBudget = Math.sqrt(5200000 / (width * height));
+  const ratio = Math.min(devicePixelRatio || 1, low ? 1 : 1.5, pixelBudget);
+  if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
   renderer.setSize(width,height,false);
+  landscape.setQuality(low);
   landscape.resize();
   paint(performance.now());
 }
@@ -60,19 +70,20 @@ function travel(isSky,duration,onComplete) {
     return;
   }
   window.gsap.to(pose,{...goal,duration,ease:'power3.inOut',
-    onUpdate:()=>paint(performance.now()),onComplete});
+    onUpdate:repaint,onComplete});
 }
 
 try {
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
-  landscape=makeLandscape(scene,camera,()=>paint(performance.now()));
-  atlas=makeAtlas(renderer,stage,canvas,motion,()=>paint(performance.now()));
+  landscape=makeLandscape(scene,camera,repaint);
+  atlas=makeAtlas(renderer,stage,canvas,motion,repaint);
   ready=true;
   stage.classList.toggle('world-ready',enabled&&landscape.loaded);
   new ResizeObserver(resize).observe(canvas);
   new MutationObserver(()=>{resize();wake();}).observe(stage,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',wake);
+  smallScreen.addEventListener('change',resize);
   motion.addEventListener('change',()=>{
     window.gsap?.killTweensOf(pointer);
     pointer.x=pointer.y=0;
@@ -115,32 +126,10 @@ window.portfolioWorld={
     if(value) {travel(stage.hasAttribute('data-pitch'),0);resize();wake();}
   },
   travel,
-  constellation(index, immediately = false) {
-    if (!landscape) return;
-    const color = new THREE.Color(palette[index]);
-    const rotation = landscape.heavens.rotation;
-    const target = -index * Math.PI / 4;
-    const delta = target - rotation.y;
-    const angle = rotation.y + Math.atan2(Math.sin(delta), Math.cos(delta));
-    const duration = immediately || motion.matches ? 0 : 1.05;
-
-    if (!window.gsap || !duration) {
-      window.gsap?.killTweensOf(rotation);
-      window.gsap?.killTweensOf(landscape.tint.value);
-      rotation.y = angle;
-      landscape.tint.value.copy(color);
-      paint(performance.now());
-      return;
-    }
-
-    window.gsap.to(rotation, { y: angle, duration, ease: 'power3.inOut', overwrite: true });
-    window.gsap.to(landscape.tint.value, {
-      r: color.r, g: color.g, b: color.b, duration, ease: 'power3.inOut', overwrite: true,
-    });
+  setQuality(value) {
+    graphicsQuality = value;
+    resize();
   }
 };
-if (stage.dataset.view === 'sky') {
-  window.portfolioWorld.constellation(Number(stage.dataset.tree) || 0, true);
-  travel(true, 0);
-}
+if (stage.dataset.view === 'sky') travel(true, 0);
 document.dispatchEvent(new Event('world-initialized'));

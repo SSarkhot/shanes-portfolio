@@ -8,16 +8,16 @@
   <title>Shane Sarkhot | Web Developer</title>
   <link rel="preload" as="image" href="pass.webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="constellations.css?v=viewport1">
-  <link rel="stylesheet" href="game.css?v=viewport1">
+  <link rel="stylesheet" href="constellations.css?v=panorama2">
+  <link rel="stylesheet" href="game.css?v=orbit1">
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/howler.min.js" defer></script>
-  <script src="game.js?v=sound1" defer></script>
-  <script type="module" src="world.js?v=sky-travel1"></script>
+  <script src="game.js?v=orbit1" defer></script>
+  <script type="module" src="world.js?v=orbit1"></script>
   <script src="atmosphere.js?v=clean1" defer></script>
   <script src="portfolio.js" defer></script>
   <script src="atlas-layout.js?v=clean1" defer></script>
-  <script src="constellations.js?v=sky-travel1" defer></script>
+  <script src="constellations.js?v=orbit2" defer></script>
 </head>
 <body>
   <button id="mute-toggle" class="mute-toggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
@@ -76,6 +76,7 @@
             <p id="preview-detail"></p>
             <ul id="preview-project-links" aria-label="Related project entries" hidden></ul>
             <a href="https://www.linkedin.com/in/shane-sarkhot-15a47119b/">Project history on LinkedIn</a>
+            <button type="button" id="constellation-overview" class="secondary" hidden>Full constellation</button>
           </article>
         </div>
         <footer class="scene-controls" aria-label="Constellation navigation">
@@ -83,6 +84,8 @@
           <button id="prev-tree" type="button">Previous sky</button>
           <div id="skill-select" class="skill-select" role="group" aria-label="Choose a skill tree"></div>
           <button id="next-tree" type="button">Next sky</button>
+          <a href="#career" data-open-cv class="return-control">Read the CV</a>
+          <button type="button" data-settings>Settings</button>
         </footer>
       </section>
     </div>
@@ -178,6 +181,12 @@
       <label for="ambient-volume">Volume</label>
       <input id="ambient-volume" type="range" min="0" max="100" value="35">
       <label><input id="graphics-toggle" type="checkbox" checked> Animated atmosphere</label>
+      <label for="graphics-quality">Graphics quality</label>
+      <select id="graphics-quality">
+        <option value="auto">Automatic</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
       <p id="audio-status" role="status"></p>
       <button class="secondary">Return</button>
     </form>
